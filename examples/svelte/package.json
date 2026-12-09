@@ -1,0 +1,43 @@
+{
+  "name": "@zealakit/progress-svelte-example",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "keywords": [
+    "progress",
+    "progressbar",
+    "progress-circle",
+    "stepper",
+    "headless",
+    "accessibility",
+    "a11y",
+    "ui",
+    "zealakit",
+    "svelte",
+    "example"
+  ],
+  "author": "nqhed - Huy Ed. Nguyen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zealakit/progress.git",
+    "directory": "examples/svelte"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json"
+  },
+  "dependencies": {
+    "@zealakit/progress": "workspace:^",
+    "@zealakit/progress-svelte": "workspace:*",
+    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "svelte": "^5.41.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^6.2.1",
+    "svelte-check": "^4.3.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "rows": [
+    {
+      "id": "progressbar-determinate-aria",
+      "component": "progress-bar",
+      "status": "covered",
+      "adapters": {
+        "vanilla": "packages/vanilla/tests/progress-bar.test.ts :: hydrates declarative markup, updates value, and resets cleanly",
+        "react": "packages/react/tests/progress-bar.test.ts :: renders determinate and indeterminate progressbar semantics and merges consumer styles",
+        "vue": "packages/vue/tests/progress-bar.test.ts :: supports controlled null indeterminate vs numeric value and CSS vars",
+        "svelte": "packages/svelte/tests/progress-bar.test.ts :: renders determinate and indeterminate progressbar semantics"
+      }
+    },
+    {
+      "id": "progressbar-indeterminate-aria",
+      "component": "progress-bar",
+      "status": "covered",
+      "adapters": {
+        "vanilla": "packages/vanilla/tests/progress-bar.test.ts :: scans and destroys declarative roots via createProgress",
+        "react": "packages/react/tests/progress-bar.test.ts :: renders determinate and indeterminate progressbar semantics and merges consumer styles",
+        "vue": "packages/vue/tests/progress-bar.test.ts :: supports controlled null indeterminate vs numeric value and CSS vars",
+        "svelte": "packages/svelte/tests/step-1b-hydration.test.ts :: mounts and unmounts ProgressBar, ProgressCircle, and Stepper with zero warnings"
+      }
+    },
+    {
+      "id": "progresscircle-svg-geometry",
+      "component": "progress-circle",
+      "status": "covered",
+      "adapters": {
+        "vanilla": "packages/vanilla/tests/progress-circle.test.ts :: syncs SVG geometry attributes and --progress-circle-* CSS variables",
+        "react": "packages/react/tests/progress-circle.test.ts :: renders SVG geometry props in camelCase without React warnings",
+        "vue": "packages/vue/tests/progress-circle.test.ts :: renders radial SVG attributes and updates on prop change",
+        "svelte": "packages/svelte/tests/progress-circle.test.ts :: renders progressbar role and radial CSS custom properties"
+      }
+    },
+    {
+      "id": "stepper-navigation-a11y",
+      "component": "stepper",
+      "status": "covered",
+      "adapters": {
+        "vanilla": "packages/vanilla/tests/stepper.test.ts :: parses declarative steps, navigates via next/prev/reset and arrow keys",
+        "react": "packages/react/tests/stepper.test.ts :: supports linear/non-linear step transitions, disabled skipping, and keyboard navigation",
+        "vue": "packages/vue/tests/stepper.test.ts :: navigates via next trigger and emits update:activeStep",
+        "svelte": "packages/svelte/tests/stepper.test.ts :: renders stepper root with orientation and linear attributes"
+      }
+    }
+  ]
+}

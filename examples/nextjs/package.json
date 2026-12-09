@@ -1,0 +1,46 @@
+{
+  "name": "@zealakit/progress-nextjs-example",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "keywords": [
+    "progress",
+    "progressbar",
+    "progress-circle",
+    "stepper",
+    "headless",
+    "accessibility",
+    "a11y",
+    "ui",
+    "zealakit",
+    "react",
+    "nextjs",
+    "example"
+  ],
+  "author": "nqhed - Huy Ed. Nguyen",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zealakit/progress.git",
+    "directory": "examples/nextjs"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3010",
+    "build": "next build",
+    "start": "next start --port 3010",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@zealakit/progress": "workspace:^",
+    "@zealakit/progress-react": "workspace:*",
+    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "next": "^16.4.6",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.0",
+    "@types/react": "^19.2.2",
+    "@types/react-dom": "^19.2.2",
+    "typescript": "^5.9.3"
+  }
+}

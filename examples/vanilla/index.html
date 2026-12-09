@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@zealakit/progress-vanilla example</title>
+  </head>
+  <body>
+    <main class="page">
+      <header>
+        <h1>@zealakit/progress-vanilla</h1>
+        <p>
+          Zero-framework vanilla DOM showcase for ProgressBar, ProgressCircle,
+          and Stepper.
+        </p>
+      </header>
+
+      <section class="card">
+        <h2>ProgressBar</h2>
+
+        <div id="upload-bar">
+          <div class="bar-header">
+            <span data-slot="progress-bar-label">File upload</span>
+            <span data-slot="progress-bar-value-text"></span>
+          </div>
+          <div data-slot="progress-bar-track">
+            <div data-slot="progress-bar-indicator"></div>
+          </div>
+        </div>
+
+        <div class="row">
+          <button id="btn-dec" type="button">-10%</button>
+          <button id="btn-inc" type="button">+10%</button>
+          <button id="btn-complete" type="button">Complete (100%)</button>
+          <button id="btn-indeterminate" type="button">Indeterminate</button>
+          <button id="btn-reset" type="button">Reset</button>
+        </div>
+
+        <div data-progress-bar data-indeterminate="true">
+          <div class="bar-header">
+            <span data-slot="progress-bar-label"
+              >Background sync (auto-init)</span
+            >
+            <span data-slot="progress-bar-value-text"></span>
+          </div>
+          <div data-slot="progress-bar-track">
+            <div data-slot="progress-bar-indicator"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>ProgressCircle</h2>
+
+        <div class="circles">
+          <div id="metric-circle">
+            <svg data-slot="progress-circle-ring">
+              <circle data-slot="progress-circle-track"></circle>
+              <circle data-slot="progress-circle-indicator"></circle>
+            </svg>
+            <span data-slot="progress-circle-value-text"></span>
+            <span data-slot="progress-circle-label">Upload quota</span>
+          </div>
+
+          <div
+            data-progress-circle
+            data-indeterminate="true"
+            data-size="56"
+            data-stroke-width="5"
+          >
+            <svg data-slot="progress-circle-ring">
+              <circle data-slot="progress-circle-track"></circle>
+              <circle data-slot="progress-circle-indicator"></circle>
+            </svg>
+            <span data-slot="progress-circle-label">Loading (auto-init)</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="row">
+          <h2 style="margin: 0; margin-right: auto">Stepper</h2>
+          <button id="btn-toggle-linear" type="button">Mode: Linear</button>
+          <button id="btn-toggle-orientation" type="button">
+            Orientation: Horizontal
+          </button>
+        </div>
+
+        <div id="onboarding-stepper">
+          <ol data-slot="stepper-list">
+            <li data-slot="stepper-step" id="step-account">
+              <button data-slot="stepper-trigger" type="button">
+                <span data-slot="stepper-indicator">1</span>
+                <span>
+                  <span data-slot="stepper-title">Account</span>
+                  <span data-slot="stepper-description">Credentials</span>
+                </span>
+              </button>
+              <div data-slot="stepper-separator"></div>
+            </li>
+
+            <li data-slot="stepper-step" id="step-profile">
+              <button data-slot="stepper-trigger" type="button">
+                <span data-slot="stepper-indicator">2</span>
+                <span>
+                  <span data-slot="stepper-title">Profile</span>
+                  <span data-slot="stepper-description">Team details</span>
+                </span>
+              </button>
+              <div data-slot="stepper-separator"></div>
+            </li>
+
+            <li
+              data-slot="stepper-step"
+              id="step-billing"
+              data-disabled="true"
+            >
+              <button data-slot="stepper-trigger" type="button">
+                <span data-slot="stepper-indicator">3</span>
+                <span>
+                  <span data-slot="stepper-title">Billing</span>
+                  <span data-slot="stepper-description">Disabled step</span>
+                </span>
+              </button>
+              <div data-slot="stepper-separator"></div>
+            </li>
+
+            <li data-slot="stepper-step" id="step-review">
+              <button data-slot="stepper-trigger" type="button">
+                <span data-slot="stepper-indicator">4</span>
+                <span>
+                  <span data-slot="stepper-title">Review</span>
+                  <span data-slot="stepper-description">Confirm setup</span>
+                </span>
+              </button>
+            </li>
+          </ol>
+
+          <div data-slot="stepper-content">
+            Step 1: Enter your email and password to create your workspace
+            account.
+          </div>
+          <div data-slot="stepper-content">
+            Step 2: Configure your display name, role, and team preferences.
+          </div>
+          <div data-slot="stepper-content">
+            Step 3: Billing is disabled for this demo plan.
+          </div>
+          <div data-slot="stepper-content">
+            Step 4: Review all settings and finish onboarding.
+          </div>
+
+          <div class="row">
+            <button data-slot="stepper-prev-trigger" type="button">Back</button>
+            <button data-slot="stepper-next-trigger" type="button">Next</button>
+            <button data-slot="stepper-reset-trigger" type="button">
+              Reset
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

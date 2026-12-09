@@ -1,0 +1,24 @@
+{
+  "entries": [
+    {
+      "adapter": "vanilla",
+      "testFile": "packages/vanilla/tests/ssr-import.test.ts",
+      "status": "covered"
+    },
+    {
+      "adapter": "react",
+      "testFile": "packages/react/tests/step-1b-hydration.test.ts",
+      "status": "covered"
+    },
+    {
+      "adapter": "vue",
+      "testFile": "packages/vue/tests/step-1b-hydration.test.ts",
+      "status": "covered"
+    },
+    {
+      "adapter": "svelte",
+      "testFile": "packages/svelte/tests/step-1b-hydration.test.ts",
+      "status": "covered"
+    }
+  ]
+}

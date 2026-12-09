@@ -1,0 +1,76 @@
+{
+  "name": "@zealakit/progress-vue",
+  "version": "1.0.0-beta.1",
+  "private": false,
+  "description": "Accessible, zero-dependency headless ProgressBar, ProgressCircle, and Stepper primitives for Vue.",
+  "keywords": [
+    "progress",
+    "progressbar",
+    "progress-circle",
+    "stepper",
+    "headless",
+    "accessibility",
+    "a11y",
+    "ui",
+    "zealakit",
+    "vue",
+    "vue3",
+    "vue-component"
+  ],
+  "author": "nqhed - Huy Ed. Nguyen",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zealakit/progress.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://github.com/zealakit/progress#readme",
+  "bugs": {
+    "url": "https://github.com/zealakit/progress/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "dependencies": {},
+  "peerDependencies": {
+    "@zealakit/progress": "workspace:^",
+    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@vue/test-utils": "^2.6.0",
+    "@zealakit/progress": "workspace:^",
+    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "happy-dom": "^21.0.4",
+    "vue": "^3.5.47"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "rm -rf dist && tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tests/tsconfig.json --noEmit",
+    "test": "pnpm build && node --import ./tests/setup.ts --test tests/*.test.ts",
+    "clean": "rm -rf dist",
+    "prepack": "pnpm run build"
+  }
+}

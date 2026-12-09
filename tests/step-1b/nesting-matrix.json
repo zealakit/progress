@@ -1,0 +1,14 @@
+{
+  "rows": [
+    {
+      "id": "stepper-nested-isolation",
+      "status": "covered",
+      "test": "packages/core/tests/dom/attach-stepper.test.ts :: focuses linear-locked triggers without activating them and isolates nested steppers"
+    },
+    {
+      "id": "stepper-content-progress",
+      "status": "covered",
+      "test": "packages/react/tests/step-1b-hydration.test.ts :: hydrates ProgressBar, ProgressCircle, and Stepper with zero warnings"
+    }
+  ]
+}
