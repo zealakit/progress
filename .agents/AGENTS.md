@@ -15,3 +15,4 @@ This repo is a **pnpm monorepo** of headless progress and workflow primitives (`
 - **Naming (`X30`):** All code files and folders are `kebab-case`.
 - **Vue & Svelte:** `packages/vue/src/` contains strictly `.ts` files (`defineComponent` + `h()`), zero `.vue` files. `packages/svelte/src/` uses Svelte 5 runes (`$props`, `$bindable`, `$state`, `$derived`, `$effect`) compiled with `svelte-package`.
 - **Tests:** `node --test` + `happy-dom` against built `dist/`.
+- **Documentation (`9` locales):** Root `README.md` is a short overview at root `README.md`; 9-locale overviews live in `docs/overview/overview.<locale>.md` and `docs/packages/<pkg>/overview.<locale>.md`; specs live in `docs/specs/{brd,spec}/<name>.<locale>.md` (indexed by `docs/specs/README.md`); `packages/<pkg>/README.md` is a concise real English npm card. Never hard-wrap paragraphs (`.oxfmtrc.json` sets `"proseWrap": "never"`). Verify with `pnpm readme:check`.
