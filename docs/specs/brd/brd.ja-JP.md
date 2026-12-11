@@ -8,7 +8,7 @@
 | **Repository Topology** | 5 パッケージ構成 pnpm monorepo（`packages/core`、`packages/vanilla`、`packages/react`、`packages/vue`、`packages/svelte`） |
 | **Core Package** | `@zealakit/progress`（`packages/core`、`"private": false`、フレームワーク非依存の値計算、放射ジオメトリ、ステッパー状態機械、prop getters） |
 | **Adapter Packages** | `@zealakit/progress-vanilla`, `@zealakit/progress-react`, `@zealakit/progress-vue`, `@zealakit/progress-svelte` |
-| **Required Engine Peer** | `@zealakit/ui-engine`（`^1.0.0-beta.2`、公開エントリーポイントのみ、`/internal` インポート禁止） |
+| **Required Engine Peer** | `@zealakit/ui-engine`（`^1.0.0-beta.3`、公開エントリーポイントのみ、`/internal` インポート禁止） |
 | **Runtime & Tooling Baseline** | Node `>=20`、`pnpm@12.18.0`、ESM のみ（`"type": "module"`）、TypeScript `^6.0.3`、`"sideEffects": false`（Svelte: `["**/*.svelte"]`）、MIT ライセンス |
 | **Lint / Format / Test Baseline** | `oxlint`、`oxfmt`、`node --test` + `happy-dom`（ビルド済み `dist/` に対して）、`axe-core` |
 | **Document Status** | ドラフト v1.0 — アーキテクチャおよび要件ベースライン |
@@ -45,7 +45,7 @@ Zealakit の兄弟パッケージ（`disclosure`、`notice`、`overlay`、`omnis
 
 `progress` リポジトリは [`ui-engine/package.json`](../../../../ui-engine/package.json)、[`ui-engine/src/index.ts`](../../../../ui-engine/src/index.ts)、[`toggle/docs/brd.md`](../../../../toggle/docs/specs/brd/brd.ja-JP.md)、および兄弟モノレポ（`disclosure`、`notice`、`overlay`、`omniselect`、`pattern-input`、`chrono`）のアーキテクチャ契約に準拠します：
 
-- **厳格な Layer-0 Peer 契約（`NS1`、`X23`）：** 公開パッケージはすべて `peerDependencies`（およびローカル開発用 `devDependencies`）に `@zealakit/ui-engine`（`^1.0.0-beta.2`）を宣言し、`"dependencies": {}` を維持します。公開エントリー（`.`、`./keyboard`、`./pointer`）のみを使用し `/internal` をインポートしないため、グローバル ID、モダリティ追跡、roving focus、ライブリージョン通知を安全に共有できます。
+- **厳格な Layer-0 Peer 契約（`NS1`、`X23`）：** 公開パッケージはすべて `peerDependencies`（およびローカル開発用 `devDependencies`）に `@zealakit/ui-engine`（`^1.0.0-beta.3`）を宣言し、`"dependencies": {}` を維持します。公開エントリー（`.`、`./keyboard`、`./pointer`）のみを使用し `/internal` をインポートしないため、グローバル ID、モダリティ追跡、roving focus、ライブリージョン通知を安全に共有できます。
 - **コンポーネント分離（`X36`）：** 他の兄弟 `@zealakit/*` UI パッケージを一切インポート・参照しません（`check:isolation` で検証）。
 - **5 パッケージ構成とプライベート DOM 境界（`NQ6`、`G4`）：** `packages/{core,vanilla,react,vue,svelte}` 構成を採用。純粋ロジックは `packages/core` で `tsconfig.pure.json` により DOM 非依存を保証し、DOM アタッチ補助は `packages/core/src/dom/` に隔離します（`check:dom-private` で検証）。
 - **命名・TypeScript・静的安全性（`X30`、`NS3`）：** すべてのファイル・ディレクトリは `kebab-case`（`.svelte` は `X30` により除外）。TypeScript は `type` エイリアス（`interface` 禁止）、`import type`、明示的 `.js` ESM 指定子、HTML/CSS 注入シンクゼロ（`NS3`）を徹底します。
@@ -144,7 +144,7 @@ Zealakit の兄弟パッケージ（`disclosure`、`notice`、`overlay`、`omnis
 | **Accessibility** | WAI-ARIA 1.2 および APG 準拠；全コンポーネント・状態の自動 `axe-core` テストで **違反 0 件**。 (`progressbar`, `aria-current="step"`, `aria-invalid`) |
 | **SSR & Hydration** | モジュール評価時・初回レンダー時に `window` / `document` / `navigator` / `matchMedia` へアクセスしない；React 18/19、Vue 3、Svelte 5、Next.js でハイドレーション不一致ゼロ。 |
 | **Bundle Size** | `size-baseline.json`（`X31`）を遵守：目標は `@zealakit/progress` および各アダプターで gzip `<= 4.5 KB`。 (`<= 4.5 KB`) |
-| **Runtime Dependencies** | 全 5 パッケージで `dependencies: {}`；`@zealakit/ui-engine`（`^1.0.0-beta.2`）とフレームワークは `peerDependencies` のみ。 |
+| **Runtime Dependencies** | 全 5 パッケージで `dependencies: {}`；`@zealakit/ui-engine`（`^1.0.0-beta.3`）とフレームワークは `peerDependencies` のみ。 |
 | **Security & Static Safety** | `check:html-sinks`（`NS3`）、`check:engine-usage`、`check:dom-private`、`check:isolation`、`check:file-names` をパス。 (`innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `{@html`, `setAttribute("style")`, `style.cssText`, `eval`) |
 | **Browser & Runtime Support** | SSR/テストは Node `>=20`；DOM 操作は最新の Chromium、Firefox、Safari（デスクトップ＆モバイル）をサポート。 |
 

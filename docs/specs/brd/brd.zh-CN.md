@@ -8,7 +8,7 @@
 | **Repository Topology** | 5 包 pnpm monorepo（`packages/core`、`packages/vanilla`、`packages/react`、`packages/vue`、`packages/svelte`） |
 | **Core Package** | `@zealakit/progress`（`packages/core`，`"private": false`，无框架依赖的数值计算、径向几何、步骤条状态机、prop getters） |
 | **Adapter Packages** | `@zealakit/progress-vanilla`, `@zealakit/progress-react`, `@zealakit/progress-vue`, `@zealakit/progress-svelte` |
-| **Required Engine Peer** | `@zealakit/ui-engine`（`^1.0.0-beta.2`，仅使用公共入口，禁止 `/internal` 导入） |
+| **Required Engine Peer** | `@zealakit/ui-engine`（`^1.0.0-beta.3`，仅使用公共入口，禁止 `/internal` 导入） |
 | **Runtime & Tooling Baseline** | Node `>=20`，`pnpm@12.18.0`，仅 ESM（`"type": "module"`），TypeScript `^6.0.3`，`"sideEffects": false`（Svelte：`["**/*.svelte"]`），MIT 许可证 |
 | **Lint / Format / Test Baseline** | `oxlint`、`oxfmt`、`node --test` + `happy-dom`（针对已构建的 `dist/`）、`axe-core` |
 | **Document Status** | 草案 v1.0 — 架构与需求基线 |
@@ -45,7 +45,7 @@
 
 `progress` 仓库遵循 [`ui-engine/package.json`](../../../../ui-engine/package.json)、[`ui-engine/src/index.ts`](../../../../ui-engine/src/index.ts)、[`toggle/docs/brd.md`](../../../../toggle/docs/specs/brd/brd.zh-CN.md) 以及兄弟组件 monorepo（`disclosure`、`notice`、`overlay`、`omniselect`、`pattern-input`、`chrono`）确立的架构契约：
 
-- **严格的 Layer-0 Peer 契约（`NS1`、`X23`）：** `progress` 中每个发布包均在 `peerDependencies`（及用于本地构建/测试的 `devDependencies`）中声明 `@zealakit/ui-engine`（`^1.0.0-beta.2`），并保持 `"dependencies": {}`。由于仅从 `@zealakit/ui-engine` 公共入口（`.`、`./keyboard`、`./pointer`）导入而从不导入 `@zealakit/ui-engine/internal`，从而避免精确锁定 beta 版本（`X23`）并共享全局 ID、交互模态跟踪、roving focus 与 live-region 播报。
+- **严格的 Layer-0 Peer 契约（`NS1`、`X23`）：** `progress` 中每个发布包均在 `peerDependencies`（及用于本地构建/测试的 `devDependencies`）中声明 `@zealakit/ui-engine`（`^1.0.0-beta.3`），并保持 `"dependencies": {}`。由于仅从 `@zealakit/ui-engine` 公共入口（`.`、`./keyboard`、`./pointer`）导入而从不导入 `@zealakit/ui-engine/internal`，从而避免精确锁定 beta 版本（`X23`）并共享全局 ID、交互模态跟踪、roving focus 与 live-region 播报。
 - **组件隔离（`X36`）：** `progress` 在清单、源码、测试、示例或脚本中绝不导入、打包或引用任何兄弟 `@zealakit/*` UI 组件包（由 `check:isolation` 强制检查）。
 - **五包布局与私有 DOM 边界（`NQ6`、`G4`）：** 遵循标准 `packages/{core,vanilla,react,vue,svelte}` 工作区布局。纯数值归一化、径向几何、stepper reducer 与 prop getters 位于 `@zealakit/progress`（`packages/core`），通过 `tsconfig.pure.json` 验证无 DOM 依赖；命令式 DOM 挂载辅助函数保留在私有目录 `packages/core/src/dom/` 下（永不暴露于 `exports` 或 `files`，由 `check:dom-private` 检查）。
 - **命名、TypeScript 与静态安全（`X30`、`NS3`）：** 所有源码文件与目录使用 `kebab-case`（`.svelte` 组件文件名按 `X30` 豁免）；TypeScript 使用 `type` 别名（禁止 `interface`）、`import type`、显式 `.js` ESM 说明符，且零 HTML/CSS 注入风险（`NS3` — 严禁 `setAttribute("style", ...)` 或 `.style.cssText = ...`）。
@@ -144,7 +144,7 @@
 | **Accessibility** | 符合 WAI-ARIA 1.2（`progressbar`、`aria-current="step"`、`aria-invalid`）与 WAI-ARIA APG 键盘规范；在所有组件与状态的自动化 `axe-core` 测试中保持 **0 违规**。 |
 | **SSR & Hydration** | 模块求值或组件首次渲染期间零访问 `window`、`document`、`navigator` 或 `matchMedia`；在 React 18/19、Vue 3、Svelte 5 与 Next.js 中生成确定性 SSR HTML，零水合不匹配警告。 |
 | **Bundle Size** | 遵守 `size-baseline.json` 回归检查（`X31`）：目标为 `@zealakit/progress` gzip `<= 4.5 KB`，每个适配器入口 gzip `<= 4.5 KB`。 |
-| **Runtime Dependencies** | 所有 5 个包均保持 `dependencies: {}`；`@zealakit/ui-engine`（`^1.0.0-beta.2`）与框架运行时严格声明在 `peerDependencies`。 |
+| **Runtime Dependencies** | 所有 5 个包均保持 `dependencies: {}`；`@zealakit/ui-engine`（`^1.0.0-beta.3`）与框架运行时严格声明在 `peerDependencies`。 |
 | **Security & Static Safety** | 通过 `check:html-sinks`（`NS3`：禁止 `innerHTML`、`dangerouslySetInnerHTML`、`v-html`、`{@html`、`setAttribute("style")`、`style.cssText`、`eval`）、`check:engine-usage`、`check:dom-private`、`check:isolation`、`check:file-names`。 |
 | **Browser & Runtime Support** | SSR/测试支持 Node `>=20`；DOM/指针/键盘行为支持常青版 Chromium、Firefox 与 Safari（桌面端及移动触控）。 |
 

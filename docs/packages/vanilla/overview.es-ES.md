@@ -6,7 +6,7 @@
 
 Adaptador Vanilla JS / HTML estático sin framework para `ProgressBar`, `ProgressCircle` y `Stepper`.
 
-> **Note** Requiere `@zealakit/ui-engine` (`^1.0.0-beta.2`) y `@zealakit/progress` como peer dependencies.
+> **Note** Requiere `@zealakit/ui-engine` (`^1.0.0-beta.3`) y `@zealakit/progress` como peer dependencies.
 
 ## Installation
 

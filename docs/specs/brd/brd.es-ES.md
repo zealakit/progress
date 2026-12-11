@@ -8,7 +8,7 @@
 | **Repository Topology** | Monorepo pnpm de 5 paquetes (`packages/core`, `packages/vanilla`, `packages/react`, `packages/vue`, `packages/svelte`) |
 | **Core Package** | `@zealakit/progress` (`packages/core`, `"private": false`, matemática de valores sin framework, geometría radial, máquina de estados de stepper, prop getters) |
 | **Adapter Packages** | `@zealakit/progress-vanilla`, `@zealakit/progress-react`, `@zealakit/progress-vue`, `@zealakit/progress-svelte` |
-| **Required Engine Peer** | `@zealakit/ui-engine` (`^1.0.0-beta.2`, solo puntos de entrada públicos; cero importaciones de `/internal`) |
+| **Required Engine Peer** | `@zealakit/ui-engine` (`^1.0.0-beta.3`, solo puntos de entrada públicos; cero importaciones de `/internal`) |
 | **Runtime & Tooling Baseline** | Node `>=20`, `pnpm@12.18.0`, solo ESM (`"type": "module"`), TypeScript `^6.0.3`, `"sideEffects": false` (Svelte: `["**/*.svelte"]`), licencia MIT |
 | **Lint / Format / Test Baseline** | `oxlint`, `oxfmt`, `node --test` + `happy-dom` (sobre `dist/` compilado), `axe-core` |
 | **Document Status** | Borrador v1.0 — Base de arquitectura y requisitos |
@@ -45,7 +45,7 @@ Los equipos de aplicaciones y mantenedores de sistemas de diseño encuentran rep
 
 El repositorio `progress` cumple los contratos arquitectónicos de [`ui-engine/package.json`](../../../../ui-engine/package.json), [`ui-engine/src/index.ts`](../../../../ui-engine/src/index.ts), [`toggle/docs/brd.md`](../../../../toggle/docs/specs/brd/brd.es-ES.md) y los monorepos hermanos (`disclosure`, `notice`, `overlay`, `omniselect`, `pattern-input`, `chrono`):
 
-- **Contrato Peer Layer-0 estricto (`NS1`, `X23`):** Cada paquete publicado declara `@zealakit/ui-engine` (`^1.0.0-beta.2`) en `peerDependencies` (y `devDependencies` para compilación/pruebas) con `"dependencies": {}`. Al importar solo entradas públicas (`.`, `./keyboard`, `./pointer`) y nunca `/internal`, evita fijar versiones beta exactas (`X23`) y comparte IDs globales, modalidad, roving focus y anuncios.
+- **Contrato Peer Layer-0 estricto (`NS1`, `X23`):** Cada paquete publicado declara `@zealakit/ui-engine` (`^1.0.0-beta.3`) en `peerDependencies` (y `devDependencies` para compilación/pruebas) con `"dependencies": {}`. Al importar solo entradas públicas (`.`, `./keyboard`, `./pointer`) y nunca `/internal`, evita fijar versiones beta exactas (`X23`) y comparte IDs globales, modalidad, roving focus y anuncios.
 - **Aislamiento de componentes (`X36`):** `progress` nunca importa ni referencia ningún otro paquete UI `@zealakit/*` (verificado por `check:isolation`).
 - **Diseño de 5 paquetes y límite DOM privado (`NQ6`, `G4`):** Sigue `packages/{core,vanilla,react,vue,svelte}`. La lógica pura en `@zealakit/progress` (`packages/core`) se verifica sin DOM mediante `tsconfig.pure.json`, y los helpers DOM privados permanecen en `packages/core/src/dom/` (verificado por `check:dom-private`).
 - **Nomenclatura, TypeScript y seguridad estática (`X30`, `NS3`):** Todos los archivos y carpetas usan `kebab-case` (excepto `.svelte` por `X30`); TypeScript usa `type` (sin `interface`), `import type`, especificadores ESM `.js` explícitos y cero sinks HTML/CSS (`NS3`).
@@ -144,7 +144,7 @@ El repositorio `progress` cumple los contratos arquitectónicos de [`ui-engine/p
 | **Accessibility** | Cumplimiento de WAI-ARIA 1.2 (`progressbar`, `aria-current="step"`, `aria-invalid`) y WAI-ARIA APG; **0 violaciones** en pruebas automáticas `axe-core`. |
 | **SSR & Hydration** | Cero acceso a `window`, `document`, `navigator` o `matchMedia` al evaluar el módulo o renderizar inicialmente; HTML SSR determinista sin advertencias de hidratación en React 18/19, Vue 3, Svelte 5 y Next.js. |
 | **Bundle Size** | Cumplir `size-baseline.json` (`X31`): objetivo `<= 4.5 KB` gzip para `@zealakit/progress` y `<= 4.5 KB` gzip por adaptador. |
-| **Runtime Dependencies** | `dependencies: {}` en los 5 paquetes; `@zealakit/ui-engine` (`^1.0.0-beta.2`) y runtimes de framework solo en `peerDependencies`. |
+| **Runtime Dependencies** | `dependencies: {}` en los 5 paquetes; `@zealakit/ui-engine` (`^1.0.0-beta.3`) y runtimes de framework solo en `peerDependencies`. |
 | **Security & Static Safety** | Superar `check:html-sinks` (`NS3`), `check:engine-usage`, `check:dom-private`, `check:isolation` y `check:file-names`. (`innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `{@html`, `setAttribute("style")`, `style.cssText`, `eval`) |
 | **Browser & Runtime Support** | Node `>=20` para SSR/pruebas; Chromium, Firefox y Safari actuales (escritorio y móvil). |
 

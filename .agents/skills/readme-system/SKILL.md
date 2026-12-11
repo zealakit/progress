@@ -26,7 +26,7 @@ description: >-
 
 Canonical `> **Note**`:
 
-> **Note** Requires `@zealakit/ui-engine` (`^1.0.0-beta.2`) as a peer dependency.
+> **Note** Requires `@zealakit/ui-engine` (`^1.0.0-beta.3`) as a peer dependency.
 
 ## 1. File structure
 

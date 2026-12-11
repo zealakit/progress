@@ -8,7 +8,7 @@
 | **Repository Topology** | 5-пакетный pnpm monorepo (`packages/core`, `packages/vanilla`, `packages/react`, `packages/vue`, `packages/svelte`) |
 | **Core Package** | `@zealakit/progress` (`packages/core`, `"private": false`, не зависящая от фреймворков математика значений, радиальная геометрия, конечный автомат stepper, prop getters) |
 | **Adapter Packages** | `@zealakit/progress-vanilla`, `@zealakit/progress-react`, `@zealakit/progress-vue`, `@zealakit/progress-svelte` |
-| **Required Engine Peer** | `@zealakit/ui-engine` (`^1.0.0-beta.2`, только публичные точки входа; без импорта `/internal`) |
+| **Required Engine Peer** | `@zealakit/ui-engine` (`^1.0.0-beta.3`, только публичные точки входа; без импорта `/internal`) |
 | **Runtime & Tooling Baseline** | Node `>=20`, `pnpm@12.18.0`, только ESM (`"type": "module"`), TypeScript `^6.0.3`, `"sideEffects": false` (Svelte: `["**/*.svelte"]`), лицензия MIT |
 | **Lint / Format / Test Baseline** | `oxlint`, `oxfmt`, `node --test` + `happy-dom` (по собранному `dist/`), `axe-core` |
 | **Document Status** | Черновик v1.0 — Базовая архитектура и требования |
@@ -45,7 +45,7 @@
 
 Репозиторий `progress` следует архитектурным контрактам из [`ui-engine/package.json`](../../../../ui-engine/package.json), [`ui-engine/src/index.ts`](../../../../ui-engine/src/index.ts), [`toggle/docs/brd.md`](../../../../toggle/docs/specs/brd/brd.ru-RU.md) и родственных монорепозиториев (`disclosure`, `notice`, `overlay`, `omniselect`, `pattern-input`, `chrono`):
 
-- **Строгий Layer-0 Peer-контракт (`NS1`, `X23`):** Каждый публикуемый пакет `progress` объявляет `@zealakit/ui-engine` (`^1.0.0-beta.2`) в `peerDependencies` (и `devDependencies` для сборки/тестов) при `"dependencies": {}`. Импортируются только публичные точки входа (`.`, `./keyboard`, `./pointer`) без `/internal`, что исключает жёсткую привязку к beta (`X23`) и позволяет разделять глобальные ID, модальность, roving focus и live-region.
+- **Строгий Layer-0 Peer-контракт (`NS1`, `X23`):** Каждый публикуемый пакет `progress` объявляет `@zealakit/ui-engine` (`^1.0.0-beta.3`) в `peerDependencies` (и `devDependencies` для сборки/тестов) при `"dependencies": {}`. Импортируются только публичные точки входа (`.`, `./keyboard`, `./pointer`) без `/internal`, что исключает жёсткую привязку к beta (`X23`) и позволяет разделять глобальные ID, модальность, roving focus и live-region.
 - **Изоляция компонентов (`X36`):** `progress` никогда не импортирует и не упоминает соседние UI-пакеты `@zealakit/*` (проверяется `check:isolation`).
 - **5-пакетная структура и приватная граница DOM (`NQ6`, `G4`):** Каноническая структура `packages/{core,vanilla,react,vue,svelte}`. Чистая логика в `@zealakit/progress` (`packages/core`) проверяется через `tsconfig.pure.json`, а приватные DOM-хелперы находятся в `packages/core/src/dom/` (исключены из `exports` и `files`, проверяется `check:dom-private`).
 - **Именование, TypeScript и статическая безопасность (`X30`, `NS3`):** Все файлы и каталоги в `kebab-case` (кроме `.svelte` по `X30`); TypeScript использует `type` (без `interface`), `import type`, явные `.js` спецификаторы ESM и ноль HTML/CSS-инъекций (`NS3`).
@@ -144,7 +144,7 @@
 | **Accessibility** | Соответствие WAI-ARIA 1.2 (`progressbar`, `aria-current="step"`, `aria-invalid`) и WAI-ARIA APG; **0 нарушений** в автоматических тестах `axe-core` во всех состояниях. |
 | **SSR & Hydration** | Ноль обращений к `window`, `document`, `navigator` или `matchMedia` при загрузке модуля и первом рендере; детерминированный SSR HTML без предупреждений гидратации в React 18/19, Vue 3, Svelte 5 и Next.js. |
 | **Bundle Size** | Соблюдение проверок `size-baseline.json` (`X31`): цель `<= 4.5 KB` gzip для `@zealakit/progress` и `<= 4.5 KB` gzip для каждого адаптера. |
-| **Runtime Dependencies** | `dependencies: {}` во всех 5 пакетах; `@zealakit/ui-engine` (`^1.0.0-beta.2`) и рантаймы фреймворков только в `peerDependencies`. |
+| **Runtime Dependencies** | `dependencies: {}` во всех 5 пакетах; `@zealakit/ui-engine` (`^1.0.0-beta.3`) и рантаймы фреймворков только в `peerDependencies`. |
 | **Security & Static Safety** | Прохождение `check:html-sinks` (`NS3`), `check:engine-usage`, `check:dom-private`, `check:isolation`, `check:file-names`. (`innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `{@html`, `setAttribute("style")`, `style.cssText`, `eval`) |
 | **Browser & Runtime Support** | Node `>=20` для SSR/тестов; актуальные Chromium, Firefox и Safari (десктоп и мобильные устройства). |
 

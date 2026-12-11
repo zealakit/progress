@@ -6,7 +6,7 @@
 
 `ProgressBar`、`ProgressCircle`、`Stepper` 向けのフレームワーク非依存ヘッドレスコア — 純粋な TypeScript 状態機械、放射 SVG ジオメトリ、ARIA prop getters、DOM アタッチ補助（`@zealakit/progress/attach`）を提供します。
 
-> **Note** `@zealakit/ui-engine`（`^1.0.0-beta.2`）が peer dependency として必要です。
+> **Note** `@zealakit/ui-engine`（`^1.0.0-beta.3`）が peer dependency として必要です。
 
 ## Installation
 

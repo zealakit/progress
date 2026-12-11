@@ -6,7 +6,7 @@ Accessible, zero-dependency headless progress indicators and stepper primitives 
 
 Status: **`1.0.0-beta.1` — beta release.**
 
-> **Note** Requires `@zealakit/ui-engine` (`^1.0.0-beta.2`) as a peer dependency. Progress ships no CSS, themes, colors, or icons; style via `data-slot`, `data-state`, and `--progress-*` CSS custom properties.
+> **Note** Requires `@zealakit/ui-engine` (`^1.0.0-beta.3`) as a peer dependency. Progress ships no CSS, themes, colors, or icons; style via `data-slot`, `data-state`, and `--progress-*` CSS custom properties.
 
 ## Installation
 

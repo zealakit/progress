@@ -8,7 +8,7 @@
 | **Repository Topology** | pnpm monorepo 5 ແພັກເກັດ (`packages/core`, `packages/vanilla`, `packages/react`, `packages/vue`, `packages/svelte`) |
 | **Core Package** | `@zealakit/progress` (`packages/core`, `"private": false`, ການຄຳນວນຄ່າແບບບໍ່ຂຶ້ນກັບ framework, ເລຂາຄະນິດ radial, state machine ຂອງ stepper, prop getters) |
 | **Adapter Packages** | `@zealakit/progress-vanilla`, `@zealakit/progress-react`, `@zealakit/progress-vue`, `@zealakit/progress-svelte` |
-| **Required Engine Peer** | `@zealakit/ui-engine` (`^1.0.0-beta.2`, ໃຊ້ສະເພາະ public entry points; ບໍ່ມີການ import `/internal`) |
+| **Required Engine Peer** | `@zealakit/ui-engine` (`^1.0.0-beta.3`, ໃຊ້ສະເພາະ public entry points; ບໍ່ມີການ import `/internal`) |
 | **Runtime & Tooling Baseline** | Node `>=20`, `pnpm@12.18.0`, ESM ເທົ່ານັ້ນ (`"type": "module"`), TypeScript `^6.0.3`, `"sideEffects": false` (Svelte: `["**/*.svelte"]`), ໃບອະນຸຍາດ MIT |
 | **Lint / Format / Test Baseline** | `oxlint`, `oxfmt`, `node --test` + `happy-dom` (ທົດສອບກັບ `dist/` ທີ່ build ແລ້ວ), `axe-core` |
 | **Document Status** | ສະບັບຮ່າງ v1.0 — ພື້ນຖານສະຖາປັດຕະຍະກຳ ແລະ ຄວາມຕ້ອງການ |
@@ -45,7 +45,7 @@
 
 Repository `progress` ປະຕິບັດຕາມສັນຍາສະຖາປັດຕະຍະກຳທີ່ກຳນົດໄວ້ໃນ [`ui-engine/package.json`](../../../../ui-engine/package.json), [`ui-engine/src/index.ts`](../../../../ui-engine/src/index.ts), [`toggle/docs/brd.md`](../../../../toggle/docs/specs/brd/brd.lo-LA.md), ແລະ monorepo ອື່ນໆໃນກຸ່ມດຽວກັນ (`disclosure`, `notice`, `overlay`, `omniselect`, `pattern-input`, `chrono`):
 
-- **ສັນຍາ Peer ລະດັບ Layer-0 ຢ່າງເຂັ້ມງວດ (`NS1`, `X23`):** ທຸກແພັກເກັດທີ່ເຜີຍແຜ່ໃນ `progress` ປະກາດ `@zealakit/ui-engine` (`^1.0.0-beta.2`) ໃນ `peerDependencies` (ແລະ `devDependencies` ສຳລັບການ build/test ໃນເຄື່ອງ) ແລະ ຮັກສາ `"dependencies": {}`. ເນື່ອງຈາກ `progress` import ສະເພາະ public entry points ຂອງ `@zealakit/ui-engine` (`.`, `./keyboard`, `./pointer`) ແລະ ບໍ່ເຄີຍ import `@zealakit/ui-engine/internal`, ຈຶ່ງຫຼີກເວັ້ນການປັກໝຸດເວີຊັນ beta ແບບຕາຍຕົວ (`X23`) ແລະ ໃຊ້ ID ລະດັບໜ້າເວັບ, ການຕິດຕາມ modality, roving focus, ແລະ ການແຈ້ງເຕືອນ live-region ຮ່ວມກັນໄດ້ຢ່າງສະອາດ.
+- **ສັນຍາ Peer ລະດັບ Layer-0 ຢ່າງເຂັ້ມງວດ (`NS1`, `X23`):** ທຸກແພັກເກັດທີ່ເຜີຍແຜ່ໃນ `progress` ປະກາດ `@zealakit/ui-engine` (`^1.0.0-beta.3`) ໃນ `peerDependencies` (ແລະ `devDependencies` ສຳລັບການ build/test ໃນເຄື່ອງ) ແລະ ຮັກສາ `"dependencies": {}`. ເນື່ອງຈາກ `progress` import ສະເພາະ public entry points ຂອງ `@zealakit/ui-engine` (`.`, `./keyboard`, `./pointer`) ແລະ ບໍ່ເຄີຍ import `@zealakit/ui-engine/internal`, ຈຶ່ງຫຼີກເວັ້ນການປັກໝຸດເວີຊັນ beta ແບບຕາຍຕົວ (`X23`) ແລະ ໃຊ້ ID ລະດັບໜ້າເວັບ, ການຕິດຕາມ modality, roving focus, ແລະ ການແຈ້ງເຕືອນ live-region ຮ່ວມກັນໄດ້ຢ່າງສະອາດ.
 - **ການແຍກ Component ຢ່າງອິດສະຫຼະ (`X36`):** `progress` ບໍ່ເຄີຍ import, bundle, ຫຼື ອ້າງອີງແພັກເກັດ UI component `@zealakit/*` ອື່ນໆໃນ manifest, source code, ການທົດສອບ, ຕົວຢ່າງ, ຫຼື ສະຄຣິບ (ບັງຄັບໃຊ້ໂດຍ `check:isolation`).
 - **ໂຄງສ້າງ 5 ແພັກເກັດ ແລະ ຂອບເຂດ DOM ສ່ວນຕົວ (`NQ6`, `G4`):** ປະຕິບັດຕາມໂຄງສ້າງ workspace ມາດຕະຖານ `packages/{core,vanilla,react,vue,svelte}`. ການປັບຄ່າບໍລິສຸດ, ເລຂາຄະນິດ radial, reducer ຂອງ stepper, ແລະ prop getters ຢູ່ໃນ `@zealakit/progress` (`packages/core`), ກວດສອບວ່າປາສະຈາກ DOM ຜ່ານ `tsconfig.pure.json`, ຂະນະທີ່ helper ສຳລັບເຊື່ອມຕໍ່ DOM ແບບ imperative ຍັງຄົງເປັນສ່ວນຕົວພາຍໃຕ້ `packages/core/src/dom/` (ບໍ່ເຄີຍເປີດເຜີຍໃນ `exports` ຫຼື `files`, ບັງຄັບໃຊ້ໂດຍ `check:dom-private`).
 - **ການຕັ້ງຊື່, TypeScript ແລະ ຄວາມປອດໄພແບບ Static (`X30`, `NS3`):** ໄຟລ໌ source ແລະ ໂຟນເດີທັງໝົດໃຊ້ `kebab-case` (ຊື່ໄຟລ໌ component `.svelte` ໄດ້ຮັບການຍົກເວັ້ນຕາມ `X30`); TypeScript ໃຊ້ `type` aliases (ບໍ່ໃຊ້ `interface`), `import type`, ຕົວລະບຸ ESM `.js` ຢ່າງຊັດເຈນ, ແລະ ບໍ່ມີຊ່ອງໂຫວ່ HTML/CSS injection sinks (`NS3` — ໂດຍສະເພາະບໍ່ເຄີຍໃຊ້ `setAttribute("style", ...)` ຫຼື `.style.cssText = ...`).
@@ -144,7 +144,7 @@ Repository `progress` ປະຕິບັດຕາມສັນຍາສະຖາ�
 | **Accessibility** | ສອດຄ່ອງກັບ WAI-ARIA 1.2 (`progressbar`, `aria-current="step"`, `aria-invalid`) ແລະ ຫຼັກການຄີບອດ WAI-ARIA APG; **0 ການລະເມີດ** ໃນການທົດສອບ `axe-core` ອັດຕະໂນມັດທົ່ວທຸກ component ແລະ ທຸກສະຖານະ. |
 | **SSR & Hydration** | ບໍ່ມີການເຂົ້າເຖິງ `window`, `document`, `navigator`, ຫຼື `matchMedia` ລະຫວ່າງການປະເມີນຜົນໂມດູນ ຫຼື ການ render ເລີ່ມຕົ້ນ; HTML ຈາກ SSR ທີ່ແນ່ນອນໂດຍບໍ່ມີຄຳເຕືອນ hydration mismatch ໃນ React 18/19, Vue 3, Svelte 5, ແລະ Next.js. |
 | **Bundle Size** | ປະຕິບັດຕາມການກວດສອບ regression ໃນ `size-baseline.json` (`X31`): ເປົ້າໝາຍ `<= 4.5 KB` gzipped ສຳລັບ `@zealakit/progress` ແລະ `<= 4.5 KB` gzipped ຕໍ່ adapter entry. |
-| **Runtime Dependencies** | `dependencies: {}` ທົ່ວທັງ 5 ແພັກເກັດ; `@zealakit/ui-engine` (`^1.0.0-beta.2`) ແລະ runtime ຂອງ framework ປະກາດຢູ່ໃນ `peerDependencies` ຢ່າງເຂັ້ມງວດ. |
+| **Runtime Dependencies** | `dependencies: {}` ທົ່ວທັງ 5 ແພັກເກັດ; `@zealakit/ui-engine` (`^1.0.0-beta.3`) ແລະ runtime ຂອງ framework ປະກາດຢູ່ໃນ `peerDependencies` ຢ່າງເຂັ້ມງວດ. |
 | **Security & Static Safety** | ຜ່ານ `check:html-sinks` (`NS3`: ບໍ່ມີ `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `{@html`, `setAttribute("style")`, `style.cssText`, `eval`), `check:engine-usage`, `check:dom-private`, `check:isolation`, `check:file-names`. |
 | **Browser & Runtime Support** | Node `>=20` ສຳລັບ SSR/ການທົດສອບ; Chromium, Firefox, ແລະ Safari ລຸ້ນປັດຈຸບັນ (desktop ແລະ ມືຖືສຳຜັດ) ສຳລັບພຶດຕິກຳ DOM/pointer/ຄີບອດ. |
 

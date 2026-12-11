@@ -6,7 +6,7 @@
 
 面向 `ProgressBar`、`ProgressCircle` 与 `Stepper` 的无框架核心内核——纯 TypeScript 状态机、径向 SVG 几何、ARIA prop getters 与 DOM 绑定辅助（`@zealakit/progress/attach`）。
 
-> **Note** 需要将 `@zealakit/ui-engine`（`^1.0.0-beta.2`）作为 peer dependency 安装。
+> **Note** 需要将 `@zealakit/ui-engine`（`^1.0.0-beta.3`）作为 peer dependency 安装。
 
 ## Installation
 

@@ -6,7 +6,7 @@
 
 Núcleo headless sin framework para `ProgressBar`, `ProgressCircle` y `Stepper` — máquinas de estados TypeScript puras, geometría SVG radial, prop getters ARIA y helpers DOM (`@zealakit/progress/attach`).
 
-> **Note** Requiere `@zealakit/ui-engine` (`^1.0.0-beta.2`) como peer dependency.
+> **Note** Requiere `@zealakit/ui-engine` (`^1.0.0-beta.3`) como peer dependency.
 
 ## Installation
 

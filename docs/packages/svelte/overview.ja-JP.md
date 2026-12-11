@@ -6,7 +6,7 @@
 
 Svelte 5 runes で構築されたアクセシブルなヘッドレス `ProgressBar`、`ProgressCircle`、`Stepper` コンポーネント。
 
-> **Note** `@zealakit/ui-engine`（`^1.0.0-beta.2`）と `@zealakit/progress` が peer dependencies として必要です。
+> **Note** `@zealakit/ui-engine`（`^1.0.0-beta.3`）と `@zealakit/progress` が peer dependencies として必要です。
 
 ## Installation
 

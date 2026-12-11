@@ -52,11 +52,11 @@
   "dependencies": {},
   "peerDependencies": {
     "@zealakit/progress": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.2"
+    "@zealakit/ui-engine": "^1.0.0-beta.3"
   },
   "devDependencies": {
     "@zealakit/progress": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "@zealakit/ui-engine": "^1.0.0-beta.3",
     "happy-dom": "^21.0.4"
   },
   "publishConfig": {

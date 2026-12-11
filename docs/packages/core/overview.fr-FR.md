@@ -6,7 +6,7 @@
 
 Cœur headless sans framework pour `ProgressBar`, `ProgressCircle` et `Stepper` — machines à états TypeScript pures, géométrie SVG radiale, prop getters ARIA et helpers DOM (`@zealakit/progress/attach`).
 
-> **Note** Nécessite `@zealakit/ui-engine` (`^1.0.0-beta.2`) comme peer dependency.
+> **Note** Nécessite `@zealakit/ui-engine` (`^1.0.0-beta.3`) comme peer dependency.
 
 ## Installation
 

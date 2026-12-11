@@ -6,7 +6,7 @@
 
 适用于 Vue 3.5+ 的无障碍、无样式 `ProgressBar`、`ProgressCircle` 与 `Stepper` 组件。
 
-> **Note** 需要将 `@zealakit/ui-engine`（`^1.0.0-beta.2`）与 `@zealakit/progress` 作为 peer dependencies 安装。
+> **Note** 需要将 `@zealakit/ui-engine`（`^1.0.0-beta.3`）与 `@zealakit/progress` 作为 peer dependencies 安装。
 
 ## Installation
 

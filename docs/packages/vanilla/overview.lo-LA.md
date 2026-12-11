@@ -6,7 +6,7 @@
 
 Adapter Vanilla JS / HTML ຄົງທີ່ແບບບໍ່ມີ framework ສຳລັບ `ProgressBar`, `ProgressCircle` ແລະ `Stepper`.
 
-> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0-beta.2`) ແລະ `@zealakit/progress` ເປັນ peer dependencies.
+> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0-beta.3`) ແລະ `@zealakit/progress` ເປັນ peer dependencies.
 
 ## Installation
 

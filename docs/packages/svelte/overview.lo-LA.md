@@ -6,7 +6,7 @@
 
 ຄອມໂພເນັນ headless ທີ່ເຂົ້າເຖິງໄດ້ງ່າຍ `ProgressBar`, `ProgressCircle` ແລະ `Stepper` ສ້າງດ້ວຍ Svelte 5 runes.
 
-> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0-beta.2`) ແລະ `@zealakit/progress` ເປັນ peer dependencies.
+> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0-beta.3`) ແລະ `@zealakit/progress` ເປັນ peer dependencies.
 
 ## Installation
 

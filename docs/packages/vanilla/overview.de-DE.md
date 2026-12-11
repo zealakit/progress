@@ -6,7 +6,7 @@
 
 Framework-freier Vanilla-JS-/HTML-Adapter für `ProgressBar`, `ProgressCircle` und `Stepper`.
 
-> **Note** Benötigt `@zealakit/ui-engine` (`^1.0.0-beta.2`) und `@zealakit/progress` als Peer Dependencies.
+> **Note** Benötigt `@zealakit/ui-engine` (`^1.0.0-beta.3`) und `@zealakit/progress` als Peer Dependencies.
 
 ## Installation
 

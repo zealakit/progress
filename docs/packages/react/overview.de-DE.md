@@ -6,7 +6,7 @@
 
 Barrierefreie Headless-Komponenten `ProgressBar`, `ProgressCircle` und `Stepper` für React 18+ und 19+.
 
-> **Note** Benötigt `@zealakit/ui-engine` (`^1.0.0-beta.2`) und `@zealakit/progress` als Peer Dependencies.
+> **Note** Benötigt `@zealakit/ui-engine` (`^1.0.0-beta.3`) und `@zealakit/progress` als Peer Dependencies.
 
 ## Installation
 

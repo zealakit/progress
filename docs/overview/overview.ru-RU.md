@@ -14,7 +14,7 @@
 
 Только поведение, нормализация значений и доступность WAI-ARIA — без цветов, иконок и разметки. Оформляйте собственным CSS через `data-slot`, `data-state` и CSS-переменные `--progress-*`.
 
-> **Note** Требует `@zealakit/ui-engine` (`^1.0.0-beta.2`) в качестве peer dependency.
+> **Note** Требует `@zealakit/ui-engine` (`^1.0.0-beta.3`) в качестве peer dependency.
 
 ## Packages
 

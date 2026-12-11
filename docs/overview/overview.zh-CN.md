@@ -14,7 +14,7 @@
 
 仅负责状态机、数值归一化与 WAI-ARIA 无障碍语义——不包含颜色、图标或布局样式。可通过 `data-slot`、`data-state` 和 `--progress-*` CSS 变量自由定制样式。
 
-> **Note** 需要将 `@zealakit/ui-engine`（`^1.0.0-beta.2`）作为 peer dependency 安装。
+> **Note** 需要将 `@zealakit/ui-engine`（`^1.0.0-beta.3`）作为 peer dependency 安装。
 
 ## Packages
 

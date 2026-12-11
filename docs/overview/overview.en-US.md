@@ -14,7 +14,7 @@ Accessible, zero-dependency headless progress indicators and stepper primitives 
 
 Behavior, value normalization, and WAI-ARIA accessibility only — no colors, icons, or layout. Style with your own CSS via `data-slot`, `data-state`, and `--progress-*` CSS custom properties.
 
-> **Note** Requires `@zealakit/ui-engine` (`^1.0.0-beta.2`) as a peer dependency.
+> **Note** Requires `@zealakit/ui-engine` (`^1.0.0-beta.3`) as a peer dependency.
 
 ## Packages
 

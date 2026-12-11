@@ -6,7 +6,7 @@
 
 Barrierefreie Headless-Komponenten `ProgressBar`, `ProgressCircle` und `Stepper` auf Basis von Svelte-5-Runes.
 
-> **Note** Benötigt `@zealakit/ui-engine` (`^1.0.0-beta.2`) und `@zealakit/progress` als Peer Dependencies.
+> **Note** Benötigt `@zealakit/ui-engine` (`^1.0.0-beta.3`) und `@zealakit/progress` als Peer Dependencies.
 
 ## Installation
 

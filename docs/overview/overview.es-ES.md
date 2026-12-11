@@ -14,7 +14,7 @@ Primitivas headless accesibles y sin dependencias para indicadores de progreso y
 
 Solo comportamiento, normalización de valores y accesibilidad WAI-ARIA — sin colores, iconos ni diseño visual. Aplica tu propio CSS mediante `data-slot`, `data-state` y las propiedades CSS personalizadas `--progress-*`.
 
-> **Note** Requiere `@zealakit/ui-engine` (`^1.0.0-beta.2`) como peer dependency.
+> **Note** Requiere `@zealakit/ui-engine` (`^1.0.0-beta.3`) como peer dependency.
 
 ## Packages
 

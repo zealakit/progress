@@ -233,17 +233,17 @@ packages/svelte/src/
 
 | Paquete | `"private"` | `"dependencies"` | `"peerDependencies"` | `"sideEffects"` |
 | --- | --- | --- | --- | --- |
-| `@zealakit/progress` | `false` | `{}` | `@zealakit/ui-engine`: `^1.0.0-beta.2` | `false` |
-| `@zealakit/progress-vanilla` | `false` | `{}` | `@zealakit/progress`: `workspace:^`, `@zealakit/ui-engine`: `^1.0.0-beta.2` | `false` |
-| `@zealakit/progress-react` | `false` | `{}` | `@zealakit/progress`: `workspace:^`, `@zealakit/ui-engine`: `^1.0.0-beta.2`, `react`: `^18.0.0 \|\| ^19.0.0`, `react-dom`: `^18.0.0 \|\| ^19.0.0` | `false` |
-| `@zealakit/progress-vue` | `false` | `{}` | `@zealakit/progress`: `workspace:^`, `@zealakit/ui-engine`: `^1.0.0-beta.2`, `vue`: `^3.5.0` | `false` |
-| `@zealakit/progress-svelte` | `false` | `{}` | `@zealakit/progress`: `workspace:^`, `@zealakit/ui-engine`: `^1.0.0-beta.2`, `svelte`: `^5.20.0` | `["**/*.svelte"]` |
+| `@zealakit/progress` | `false` | `{}` | `@zealakit/ui-engine`: `^1.0.0-beta.3` | `false` |
+| `@zealakit/progress-vanilla` | `false` | `{}` | `@zealakit/progress`: `workspace:^`, `@zealakit/ui-engine`: `^1.0.0-beta.3` | `false` |
+| `@zealakit/progress-react` | `false` | `{}` | `@zealakit/progress`: `workspace:^`, `@zealakit/ui-engine`: `^1.0.0-beta.3`, `react`: `^18.0.0 \|\| ^19.0.0`, `react-dom`: `^18.0.0 \|\| ^19.0.0` | `false` |
+| `@zealakit/progress-vue` | `false` | `{}` | `@zealakit/progress`: `workspace:^`, `@zealakit/ui-engine`: `^1.0.0-beta.3`, `vue`: `^3.5.0` | `false` |
+| `@zealakit/progress-svelte` | `false` | `{}` | `@zealakit/progress`: `workspace:^`, `@zealakit/ui-engine`: `^1.0.0-beta.3`, `svelte`: `^5.20.0` | `["**/*.svelte"]` |
 
-Todos los paquetes establecen `"type": "module"`, `"engines": { "node": ">=20" }`, `"publishConfig": { "access": "public" }`, y declaran `@zealakit/ui-engine` (`^1.0.0-beta.2`) y `happy-dom` (`^21.0.4`) en `devDependencies` para compilación y pruebas.
+Todos los paquetes establecen `"type": "module"`, `"engines": { "node": ">=20" }`, `"publishConfig": { "access": "public" }`, y declaran `@zealakit/ui-engine` (`^1.0.0-beta.3`) y `happy-dom` (`^21.0.4`) en `devDependencies` para compilación y pruebas.
 
 ### 2.2 `@zealakit/ui-engine` Public Import Surface
 
-`progress` importa **únicamente** desde puntos de entrada públicos de `@zealakit/ui-engine` (verificado contra `ui-engine/package.json` y `ui-engine/src/`). Nunca se utiliza `@zealakit/ui-engine/internal`, manteniendo el rango peer `^1.0.0-beta.2` (`X23`).
+`progress` importa **únicamente** desde puntos de entrada públicos de `@zealakit/ui-engine` (verificado contra `ui-engine/package.json` y `ui-engine/src/`). Nunca se utiliza `@zealakit/ui-engine/internal`, manteniendo el rango peer `^1.0.0-beta.3` (`X23`).
 
 | Punto de entrada | Símbolos importados | Usado por | Propósito |
 | --- | --- | --- | --- |
@@ -878,7 +878,7 @@ Refleja `disclosure/package.json` y `ui-engine/package.json`:
 | Tema | Referencia hermana fundamentada |
 | --- | --- |
 | Monorepo de 5 paquetes, `oxlint`/`oxfmt`, `tsconfig.base.json`, puertas `pnpm check` | [`disclosure/package.json`](../../../../disclosure/package.json), [`disclosure/tsconfig.base.json`](../../../../disclosure/tsconfig.base.json), [`disclosure/scripts/check-engine-usage.mjs`](../../../../disclosure/scripts/check-engine-usage.mjs), [`disclosure/scripts/check-dom-private.mjs`](../../../../disclosure/scripts/check-dom-private.mjs), [`disclosure/scripts/check-html-sinks.mjs`](../../../../disclosure/scripts/check-html-sinks.mjs), [`disclosure/scripts/check-file-names.mjs`](../../../../disclosure/scripts/check-file-names.mjs), [`disclosure/scripts/check-isolation.mjs`](../../../../disclosure/scripts/check-isolation.mjs) |
-| Contrato peer de `@zealakit/ui-engine` (`^1.0.0-beta.2`, solo entradas públicas) | [`ui-engine/package.json`](../../../../ui-engine/package.json), [`ui-engine/src/index.ts`](../../../../ui-engine/src/index.ts), [`toggle/docs/spec.md`](../../../../toggle/docs/specs/spec/spec.es-ES.md) |
+| Contrato peer de `@zealakit/ui-engine` (`^1.0.0-beta.3`, solo entradas públicas) | [`ui-engine/package.json`](../../../../ui-engine/package.json), [`ui-engine/src/index.ts`](../../../../ui-engine/src/index.ts), [`toggle/docs/spec.md`](../../../../toggle/docs/specs/spec/spec.es-ES.md) |
 | Roving focus, protección IME, puntero primario, anunciador, IDs | [`ui-engine/src/keyboard/roving-focus.ts`](../../../../ui-engine/src/keyboard/roving-focus.ts), [`ui-engine/src/keyboard/composition-guard.ts`](../../../../ui-engine/src/keyboard/composition-guard.ts), [`ui-engine/src/pointer/is-primary-pointer.ts`](../../../../ui-engine/src/pointer/is-primary-pointer.ts), [`ui-engine/src/announcer/announce.ts`](../../../../ui-engine/src/announcer/announce.ts), [`ui-engine/src/id/index.ts`](../../../../ui-engine/src/id/index.ts) |
 | Núcleo puro + `tsconfig.pure.json` + `contract.ts` | [`pattern-input/packages/core/package.json`](../../../../pattern-input/packages/core/package.json), [`pattern-input/packages/core/tsconfig.pure.json`](../../../../pattern-input/packages/core/tsconfig.pure.json), [`pattern-input/packages/core/src/contract.ts`](../../../../pattern-input/packages/core/src/contract.ts) |
 | `Store<S>`, `createControllable<T>`, `compareDomOrder` | [`omniselect/packages/core/src/store/store.ts`](../../../../omniselect/packages/core/src/store/store.ts), [`omniselect/packages/core/src/store/controllable.ts`](../../../../omniselect/packages/core/src/store/controllable.ts), [`omniselect/packages/core/src/dom-order.ts`](../../../../omniselect/packages/core/src/dom-order.ts) |

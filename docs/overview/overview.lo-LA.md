@@ -14,7 +14,7 @@ Primitive headless ທີ່ເຂົ້າເຖິງໄດ້ງ່າຍ ບ
 
 ເນັ້ນສະເພາະພຶດຕິກຳ, ການປັບຄ່າໃຫ້ເປັນມາດຕະຖານ ແລະ ການເຂົ້າເຖິງ WAI-ARIA — ບໍ່ມີສີ, ໄອຄອນ ຫຼື ໂຄງຮ່າງ. ຈັດຮູບແບບດ້ວຍ CSS ຂອງທ່ານເອງຜ່ານ `data-slot`, `data-state` ແລະ CSS custom properties `--progress-*`.
 
-> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0-beta.2`) ເປັນ peer dependency.
+> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0-beta.3`) ເປັນ peer dependency.
 
 ## Packages
 

@@ -14,7 +14,7 @@
 
 振る舞い、値の正規化、WAI-ARIA アクセシビリティのみを提供し、色・アイコン・レイアウトは含みません。`data-slot`、`data-state`、`--progress-*` CSS カスタムプロパティを使って独自の CSS でスタイリングできます。
 
-> **Note** `@zealakit/ui-engine`（`^1.0.0-beta.2`）が peer dependency として必要です。
+> **Note** `@zealakit/ui-engine`（`^1.0.0-beta.3`）が peer dependency として必要です。
 
 ## Packages
 

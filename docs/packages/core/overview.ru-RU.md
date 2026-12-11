@@ -6,7 +6,7 @@
 
 Независимое от фреймворков headless-ядро для `ProgressBar`, `ProgressCircle` и `Stepper` — чистые конечные автоматы TypeScript, радиальная геометрия SVG, ARIA prop getters и DOM-хелперы (`@zealakit/progress/attach`).
 
-> **Note** Требует `@zealakit/ui-engine` (`^1.0.0-beta.2`) в качестве peer dependency.
+> **Note** Требует `@zealakit/ui-engine` (`^1.0.0-beta.3`) в качестве peer dependency.
 
 ## Installation
 

@@ -6,7 +6,7 @@
 
 Core headless ທີ່ບໍ່ຂຶ້ນກັບ framework ສຳລັບ `ProgressBar`, `ProgressCircle` ແລະ `Stepper` — TypeScript state machines ບໍລິສຸດ, ເລຂາຄະນິດ SVG, ARIA prop getters ແລະ DOM helpers (`@zealakit/progress/attach`).
 
-> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0-beta.2`) ເປັນ peer dependency.
+> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0-beta.3`) ເປັນ peer dependency.
 
 ## Installation
 

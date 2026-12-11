@@ -6,7 +6,7 @@
 
 `ProgressBar`、`ProgressCircle`、`Stepper` 向けのフレームワークゼロ Vanilla JS / 静的 HTML アダプター。
 
-> **Note** `@zealakit/ui-engine`（`^1.0.0-beta.2`）と `@zealakit/progress` が peer dependencies として必要です。
+> **Note** `@zealakit/ui-engine`（`^1.0.0-beta.3`）と `@zealakit/progress` が peer dependencies として必要です。
 
 ## Installation
 

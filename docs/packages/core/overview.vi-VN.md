@@ -6,7 +6,7 @@
 
 Lõi headless không phụ thuộc framework cho `ProgressBar`, `ProgressCircle` và `Stepper` — state machine TypeScript thuần, hình học SVG, ARIA prop getters và bộ gắn DOM (`@zealakit/progress/attach`).
 
-> **Note** Yêu cầu `@zealakit/ui-engine` (`^1.0.0-beta.2`) dạng peer dependency.
+> **Note** Yêu cầu `@zealakit/ui-engine` (`^1.0.0-beta.3`) dạng peer dependency.
 
 ## Installation
 

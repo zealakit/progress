@@ -8,7 +8,7 @@
 | **Repository Topology** | Monorepo pnpm 5 gói (`packages/core`, `packages/vanilla`, `packages/react`, `packages/vue`, `packages/svelte`) |
 | **Core Package** | `@zealakit/progress` (`packages/core`, `"private": false`, tính toán giá trị độc lập framework, hình học radial, state machine cho stepper, prop getters) |
 | **Adapter Packages** | `@zealakit/progress-vanilla`, `@zealakit/progress-react`, `@zealakit/progress-vue`, `@zealakit/progress-svelte` |
-| **Required Engine Peer** | `@zealakit/ui-engine` (`^1.0.0-beta.2`, chỉ dùng public entry points; không import `/internal`) |
+| **Required Engine Peer** | `@zealakit/ui-engine` (`^1.0.0-beta.3`, chỉ dùng public entry points; không import `/internal`) |
 | **Runtime & Tooling Baseline** | Node `>=20`, `pnpm@12.18.0`, chỉ ESM (`"type": "module"`), TypeScript `^6.0.3`, `"sideEffects": false` (Svelte: `["**/*.svelte"]`), giấy phép MIT |
 | **Lint / Format / Test Baseline** | `oxlint`, `oxfmt`, `node --test` + `happy-dom` (trên `dist/` đã build), `axe-core` |
 | **Document Status** | Bản nháp v1.0 — Nền tảng kiến trúc & yêu cầu |
@@ -45,7 +45,7 @@ Các đội ngũ ứng dụng và người duy trì design system thường xuy�
 
 Repository `progress` tuân thủ các hợp đồng kiến trúc trong [`ui-engine/package.json`](../../../../ui-engine/package.json), [`ui-engine/src/index.ts`](../../../../ui-engine/src/index.ts), [`toggle/docs/brd.md`](../../../../toggle/docs/specs/brd/brd.vi-VN.md) và các monorepo anh em (`disclosure`, `notice`, `overlay`, `omniselect`, `pattern-input`, `chrono`):
 
-- **Hợp đồng Peer Layer-0 nghiêm ngặt (`NS1`, `X23`):** Mọi package phát hành trong `progress` khai báo `@zealakit/ui-engine` (`^1.0.0-beta.2`) trong `peerDependencies` (và `devDependencies` cho build/test) với `"dependencies": {}`. Do chỉ import public entry points của `@zealakit/ui-engine` (`.`, `./keyboard`, `./pointer`) và không bao giờ dùng `@zealakit/ui-engine/internal`, `progress` tránh ghim phiên bản beta cứng (`X23`) và dùng chung ID toàn trang, theo dõi modality, roving focus và thông báo live-region.
+- **Hợp đồng Peer Layer-0 nghiêm ngặt (`NS1`, `X23`):** Mọi package phát hành trong `progress` khai báo `@zealakit/ui-engine` (`^1.0.0-beta.3`) trong `peerDependencies` (và `devDependencies` cho build/test) với `"dependencies": {}`. Do chỉ import public entry points của `@zealakit/ui-engine` (`.`, `./keyboard`, `./pointer`) và không bao giờ dùng `@zealakit/ui-engine/internal`, `progress` tránh ghim phiên bản beta cứng (`X23`) và dùng chung ID toàn trang, theo dõi modality, roving focus và thông báo live-region.
 - **Cô lập component (`X36`):** `progress` không bao giờ import, bundle hay tham chiếu bất kỳ package UI `@zealakit/*` nào khác trong manifest, mã nguồn, test, ví dụ hoặc script (kiểm tra bởi `check:isolation`).
 - **Bố cục 5 gói & ranh giới DOM riêng tư (`NQ6`, `G4`):** Tuân theo cấu trúc `packages/{core,vanilla,react,vue,svelte}`. Toàn bộ chuẩn hóa giá trị, hình học radial, reducer cho stepper và prop getters nằm ở `@zealakit/progress` (`packages/core`), được kiểm chứng không dùng DOM qua `tsconfig.pure.json`, còn các helper gắn DOM nằm riêng trong `packages/core/src/dom/` (không xuất hiện trong `exports` hoặc `files`, kiểm tra bởi `check:dom-private`).
 - **Đặt tên, TypeScript & an toàn tĩnh (`X30`, `NS3`):** Mọi tệp và thư mục mã nguồn dùng `kebab-case` (trừ tệp `.svelte` theo `X30`); TypeScript dùng `type` alias (không dùng `interface`), `import type`, specifier ESM `.js` tường minh và không có sink chèn HTML/CSS (`NS3` — không dùng `setAttribute("style", ...)` hay `.style.cssText = ...`).
@@ -144,7 +144,7 @@ Repository `progress` tuân thủ các hợp đồng kiến trúc trong [`ui-eng
 | **Accessibility** | Tuân thủ WAI-ARIA 1.2 (`progressbar`, `aria-current="step"`, `aria-invalid`) và quy ước bàn phím WAI-ARIA APG; **0 vi phạm** trong kiểm thử `axe-core` tự động trên mọi component và trạng thái. |
 | **SSR & Hydration** | Không truy cập `window`, `document`, `navigator` hoặc `matchMedia` khi nạp module hoặc render lần đầu; HTML SSR xác định với 0 cảnh báo hydration lệch trên React 18/19, Vue 3, Svelte 5 và Next.js. |
 | **Bundle Size** | Tuân thủ kiểm tra hồi quy `size-baseline.json` (`X31`): mục tiêu `<= 4.5 KB` gzip cho `@zealakit/progress` và `<= 4.5 KB` gzip cho mỗi adapter. |
-| **Runtime Dependencies** | `dependencies: {}` trên cả 5 gói; `@zealakit/ui-engine` (`^1.0.0-beta.2`) và runtime framework chỉ khai báo trong `peerDependencies`. |
+| **Runtime Dependencies** | `dependencies: {}` trên cả 5 gói; `@zealakit/ui-engine` (`^1.0.0-beta.3`) và runtime framework chỉ khai báo trong `peerDependencies`. |
 | **Security & Static Safety** | Đạt `check:html-sinks` (`NS3`: không dùng `innerHTML`, `dangerouslySetInnerHTML`, `v-html`, `{@html`, `setAttribute("style")`, `style.cssText`, `eval`), `check:engine-usage`, `check:dom-private`, `check:isolation`, `check:file-names`. |
 | **Browser & Runtime Support** | Node `>=20` cho SSR/test; Chromium, Firefox và Safari bản hiện hành (desktop & cảm ứng di động) cho hành vi DOM/pointer/bàn phím. |
 

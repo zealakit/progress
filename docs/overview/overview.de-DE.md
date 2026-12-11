@@ -14,7 +14,7 @@ Barrierefreie, abhängigkeitsfreie Headless-Primitives für Fortschrittsanzeigen
 
 Nur Verhalten, Wertnormalisierung und WAI-ARIA-Barrierefreiheit — keine Farben, Icons oder Layouts. Styling über eigenes CSS via `data-slot`, `data-state` und `--progress-*` CSS Custom Properties.
 
-> **Note** Benötigt `@zealakit/ui-engine` (`^1.0.0-beta.2`) als Peer Dependency.
+> **Note** Benötigt `@zealakit/ui-engine` (`^1.0.0-beta.3`) als Peer Dependency.
 
 ## Packages
 

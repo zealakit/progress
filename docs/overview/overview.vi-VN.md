@@ -14,7 +14,7 @@ Bộ primitive headless, không phụ thuộc và chuẩn trợ năng cho thanh 
 
 Chỉ tập trung vào hành vi, chuẩn hóa giá trị và trợ năng WAI-ARIA — không áp đặt màu sắc, biểu tượng hay bố cục. Tự do tạo kiểu bằng CSS qua `data-slot`, `data-state` và các biến CSS `--progress-*`.
 
-> **Note** Yêu cầu `@zealakit/ui-engine` (`^1.0.0-beta.2`) dạng peer dependency.
+> **Note** Yêu cầu `@zealakit/ui-engine` (`^1.0.0-beta.3`) dạng peer dependency.
 
 ## Packages
 
