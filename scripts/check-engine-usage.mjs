@@ -56,23 +56,25 @@ for (const name of PACKAGES) {
   }
 
   const srcFiles = walk(path.join(packageDir, "src")).filter((file) =>
-    /\.(ts|tsx|js|svelte|vue)$/.test(file),
+    /\.(ts|tsx|mts|js|jsx|mjs|svelte|vue)$/.test(file),
   );
   for (const file of srcFiles) {
-    const rel = path.relative(rootDir, file);
+    const rel = path.relative(rootDir, file).replaceAll("\\", "/");
     const text = readFileSync(file, "utf8");
     const imports = text.matchAll(
-      /(?:from|import)\s+["'](@zealakit\/ui-engine[^"']*)["']/g,
+      /(?:from\s+|import\s*\(|import\s+|require\s*\()\s*["'](@zealakit\/ui-engine[^"']*)["']/g,
     );
     for (const match of imports) {
       if (!PUBLIC_SUBPATHS.has(match[1])) {
         fail("NQ7", `${rel}: disallowed engine subpath "${match[1]}"`);
       }
     }
-    if (/Symbol\.for\(\s*["']@zealakit\//.test(text)) {
+    if (/Symbol\.for\(\s*["'`]@zealakit\//.test(text)) {
       fail("NQ2", `${rel}: duplicates page-global Symbol.for("@zealakit/...")`);
     }
-    if (/aria-live\s*=/.test(text)) {
+    if (
+      /["']aria-live["']\s*[:=,]|aria-live\s*=|\bariaLive\s*[:=]/.test(text)
+    ) {
       fail("NQ2", `${rel}: creates component-local aria-live region`);
     }
   }

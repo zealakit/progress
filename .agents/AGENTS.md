@@ -6,7 +6,7 @@ This repo is a **pnpm monorepo** of headless progress and workflow primitives (`
 
 ## Hard boundaries
 
-- **Peer-only `@zealakit/ui-engine` (`NS1`, `X23`):** All 5 packages declare `"dependencies": {}` and `"@zealakit/ui-engine": "^1.0.0-beta.2"` in `peerDependencies` and `devDependencies`. Import only from public entries (`.`, `./keyboard`, `./pointer`)—never `/internal`.
+- **Peer-only `@zealakit/ui-engine` (`NS1`, `X23`):** All 5 packages declare `"dependencies": {}` and `"@zealakit/ui-engine": "^1.0.0-beta.3"` in `peerDependencies` and `devDependencies`. Import only from public entries (`.`, `./keyboard`, `./pointer`)—never `/internal`.
 - **Component isolation (`X36`):** Never import, bundle, or reference any sibling `@zealakit/*` UI component package.
 - **Private DOM boundary (`NQ6`, `G4`):** `packages/core/src/dom/` must never appear in `package.json` `exports` or `files`. `packages/core/src/index.ts` must pass `tsconfig.pure.json` (`lib: ["ES2022"]`, zero DOM globals).
 - **Headless:** Zero visual CSS files, themes, colors, keyframes, or SVG icons. CSS custom properties (`--progress-*`, `--progress-circle-*`) are written only via typed style objects (React/Vue/Svelte) or `element.style.setProperty()` / `removeProperty()` (Vanilla/DOM attach)—never `setAttribute("style", ...)` or `.style.cssText` (`NS3`).
@@ -15,3 +15,4 @@ This repo is a **pnpm monorepo** of headless progress and workflow primitives (`
 - **Naming (`X30`):** All code files and folders are `kebab-case`.
 - **Vue & Svelte:** `packages/vue/src/` contains strictly `.ts` files (`defineComponent` + `h()`), zero `.vue` files. `packages/svelte/src/` uses Svelte 5 runes (`$props`, `$bindable`, `$state`, `$derived`, `$effect`) compiled with `svelte-package`.
 - **Tests:** `node --test` + `happy-dom` against built `dist/`.
+- **Documentation (`9` locales):** Root `README.md` is a short overview at root `README.md`; 9-locale overviews live in `docs/overview/overview.<locale>.md` and `docs/packages/<pkg>/overview.<locale>.md`; specs live in `docs/specs/{brd,spec}/<name>.<locale>.md` (indexed by `docs/specs/README.md`); `packages/<pkg>/README.md` is a concise real English npm card. Never hard-wrap paragraphs (`.oxfmtrc.json` sets `"proseWrap": "never"`). Verify with `pnpm readme:check`.

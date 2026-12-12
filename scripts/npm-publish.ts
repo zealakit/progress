@@ -108,11 +108,13 @@ function fail(message: string): never {
   throw new Error(message);
 }
 
-function parseArgs(argv: string[]): {
-  command: Command;
-  tag: string | undefined;
-} {
-  let command: Command | undefined;
+type ParsedArgs = {
+  readonly command: Command;
+  readonly tag?: string;
+};
+
+function parseCommand(argv: string[]): ParsedArgs {
+  let command: string | undefined;
   let tag: string | undefined;
 
   for (let i = 0; i < argv.length; i += 1) {
@@ -120,49 +122,64 @@ function parseArgs(argv: string[]): {
     if (arg === "-h" || arg === "--help") {
       printHelp();
       process.exit(0);
-    } else if (arg === "--tag") {
-      const next = argv[i + 1];
-      if (!next || next.startsWith("-")) {
-        fail("--tag requires a value (for example `--tag beta`).");
-      }
-      tag = next;
-      i += 1;
-    } else if (
-      !command &&
-      (arg === "check" ||
-        arg === "core" ||
-        arg === "react" ||
-        arg === "vue" ||
-        arg === "svelte" ||
-        arg === "vanilla" ||
-        arg === "all")
-    ) {
-      command = arg;
-    } else {
-      printHelp();
-      fail(`Unknown argument "${arg}".`);
     }
+    if (arg === "--") {
+      continue;
+    }
+    if (arg === "--tag") {
+      tag = argv[i + 1];
+      if (!tag || tag.startsWith("-")) {
+        fail("Missing value for --tag.");
+      }
+      i += 1;
+      continue;
+    }
+    if (arg.startsWith("--tag=")) {
+      tag = arg.slice("--tag=".length);
+      if (!tag || tag.startsWith("-")) {
+        fail("Missing value for --tag=.");
+      }
+      continue;
+    }
+    if (!command) {
+      command = arg;
+      continue;
+    }
+    fail(`Unexpected argument "${arg}".`);
   }
 
-  if (!command) {
-    printHelp();
-    fail(
-      "Missing command. Pass check, core, react, vue, svelte, vanilla, or all.",
-    );
+  if (
+    command === "check" ||
+    command === "core" ||
+    command === "react" ||
+    command === "vue" ||
+    command === "svelte" ||
+    command === "vanilla" ||
+    command === "all"
+  ) {
+    return tag !== undefined ? { command, tag } : { command };
   }
-
-  return { command, tag };
+  printHelp();
+  fail(
+    command
+      ? `Unknown command "${command}".`
+      : "Missing command. Pass check, core, react, vue, svelte, vanilla, or all.",
+  );
 }
 
-function resolveDistTag(
+function resolvePublishTag(
   version: string,
-  explicitTag: string | undefined,
+  explicitTag?: string,
 ): string | undefined {
-  if (explicitTag) return explicitTag;
-  const match = /-(alpha|beta|rc|next)\./i.exec(version);
-  if (match?.[1]) return match[1].toLowerCase();
-  if (version.includes("-")) return "next";
-  return undefined;
+  if (explicitTag) {
+    return explicitTag;
+  }
+  const match = version.match(/^\d+\.\d+\.\d+-([0-9A-Za-z-]+)/);
+  if (!match) {
+    return undefined;
+  }
+  const firstSegment = match[1];
+  return /^\d+$/.test(firstSegment) ? "prerelease" : firstSegment;
 }
 
 function readJson(filePath: string): PackageJson {
@@ -311,6 +328,9 @@ function checkVersionAvailability(pkg: PackageConfig): void {
   );
 
   if (result.status === 0) {
+    if (result.stdout.trim().length === 0) {
+      return;
+    }
     fail(
       `${name}@${version} already exists on npm. Bump the version in ${pkg.packageJsonPath} before publishing.`,
     );
@@ -326,8 +346,23 @@ function checkVersionAvailability(pkg: PackageConfig): void {
   );
 }
 
+function collectExportTargets(value: unknown, targets: Set<string>): void {
+  if (typeof value === "string") {
+    if (value.startsWith("./")) {
+      targets.add(value.slice(2));
+    }
+    return;
+  }
+  if (value && typeof value === "object") {
+    for (const entry of Object.values(value as Record<string, unknown>)) {
+      collectExportTargets(entry, targets);
+    }
+  }
+}
+
 function assertBuiltEntryPoints(pkg: PackageConfig): void {
-  const required = ["dist/index.js", "dist/index.d.ts"];
+  const required = new Set<string>(["dist/index.js", "dist/index.d.ts"]);
+  collectExportTargets(pkg.manifest.exports, required);
   for (const relativePath of required) {
     const absolutePath = path.join(pkg.packageDir, relativePath);
     if (!fs.existsSync(absolutePath)) {
@@ -347,7 +382,12 @@ function runPackageChecks(pkg: PackageConfig): void {
 }
 
 function previewPackage(pkg: PackageConfig): void {
-  runInherited("npm", ["pack", "--dry-run"], pkg.packageDir);
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "progress-check-"));
+  try {
+    packCleanTarball(pkg, tempDir);
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
 }
 
 function packCleanTarball(pkg: PackageConfig, destDir: string): string {
@@ -360,9 +400,12 @@ function packCleanTarball(pkg: PackageConfig, destDir: string): string {
   const tarballs = fs
     .readdirSync(destDir)
     .filter((entry) => entry.endsWith(".tgz"));
-  const tarballName = tarballs[0];
-  if (tarballs.length !== 1 || !tarballName) {
+  if (tarballs.length !== 1) {
     fail(`Expected 1 packed tarball for ${name}, found ${tarballs.length}.`);
+  }
+  const tarballName = tarballs[0];
+  if (!tarballName) {
+    fail(`Expected 1 packed tarball for ${name}, found 0.`);
   }
   const tarball = path.join(destDir, tarballName);
   const staging = fs.mkdtempSync(path.join(destDir, ".strip-dev-"));
@@ -373,7 +416,7 @@ function packCleanTarball(pkg: PackageConfig, destDir: string): string {
     const manifest = JSON.parse(
       fs.readFileSync(manifestPath, "utf8"),
     ) as Record<string, unknown>;
-    delete manifest["devDependencies"];
+    delete manifest.devDependencies;
     for (const section of [
       "dependencies",
       "peerDependencies",
@@ -381,7 +424,7 @@ function packCleanTarball(pkg: PackageConfig, destDir: string): string {
     ] as const) {
       const deps = manifest[section] as Record<string, string> | undefined;
       for (const [dep, range] of Object.entries(deps ?? {})) {
-        if (/^(workspace|link|file):/.test(range)) {
+        if (/^(workspace|link|file|catalog|patch|portal):/.test(range)) {
           fail(
             `${name}: ${section}.${dep} has unresolved protocol "${range}" in packed manifest.`,
           );
@@ -395,7 +438,15 @@ function packCleanTarball(pkg: PackageConfig, destDir: string): string {
       ["pack", pkgRoot, "--ignore-scripts", "--pack-destination", destDir],
       PROJECT_ROOT,
     );
-    return path.join(destDir, tarballName);
+    const cleanTarballs = fs
+      .readdirSync(destDir)
+      .filter((entry) => entry.endsWith(".tgz"));
+    if (cleanTarballs.length !== 1 || !cleanTarballs[0]) {
+      fail(
+        `Expected 1 clean packed tarball for ${name}, found ${cleanTarballs.length}.`,
+      );
+    }
+    return path.join(destDir, cleanTarballs[0]);
   } finally {
     fs.rmSync(staging, { recursive: true, force: true });
   }
@@ -403,18 +454,21 @@ function packCleanTarball(pkg: PackageConfig, destDir: string): string {
 
 function publishPackage(pkg: PackageConfig, explicitTag?: string): void {
   const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "progress-publish-"));
+  const version = pkg.manifest.version as string;
+  const tag = resolvePublishTag(version, explicitTag);
   try {
     const tarball = packCleanTarball(pkg, tempDir);
-    const version = pkg.manifest.version as string;
-    const distTag = resolveDistTag(version, explicitTag);
-    const args = [
-      "publish",
-      tarball,
-      "--access",
-      "public",
-      ...(distTag ? ["--tag", distTag] : []),
-    ];
-    runInherited("npm", args, PROJECT_ROOT);
+    runInherited(
+      "npm",
+      [
+        "publish",
+        tarball,
+        "--access",
+        "public",
+        ...(tag !== undefined ? ["--tag", tag] : []),
+      ],
+      PROJECT_ROOT,
+    );
   } finally {
     fs.rmSync(tempDir, { recursive: true, force: true });
   }
@@ -426,16 +480,13 @@ function logStep(current: number, total: number, message: string): void {
 
 function preparePackage(
   pkg: PackageConfig,
-  options: { publish: boolean; tag: string | undefined },
+  options: { publish: boolean; tag?: string },
 ): void {
   const total = options.publish ? 4 : 3;
   const name = pkg.manifest.name as string;
   const version = pkg.manifest.version as string;
-  const distTag = resolveDistTag(version, options.tag);
 
-  console.log(
-    `\n=== ${pkg.label}: ${name}@${version}${distTag ? ` (tag: ${distTag})` : ""} ===`,
-  );
+  console.log(`\n=== ${pkg.label}: ${name}@${version} ===`);
 
   logStep(1, total, `Validating ${pkg.label} package`);
   validatePackage(pkg);
@@ -459,27 +510,35 @@ function preparePackage(
 }
 
 function main(): void {
-  const { command, tag } = parseArgs(process.argv.slice(2));
+  const { command, tag } = parseCommand(process.argv.slice(2));
   process.chdir(PROJECT_ROOT);
 
-  const npmUser = checkNpmAuthentication();
-  console.log(`npm user: ${npmUser}`);
   console.log(`repository: ${PROJECT_ROOT}`);
 
   if (command === "check") {
     for (const pkgMeta of PACKAGES) {
-      preparePackage(getPackageConfig(pkgMeta.id), { publish: false, tag });
+      preparePackage(getPackageConfig(pkgMeta.id), { publish: false });
     }
     console.log("\nAll package checks passed. Nothing was published.");
     return;
   }
 
+  const npmUser = checkNpmAuthentication();
+  console.log(`npm user: ${npmUser}`);
+
   if (command === "all") {
+    const configs = PACKAGES.map((pkgMeta) => getPackageConfig(pkgMeta.id));
+    for (const pkg of configs) {
+      preparePackage(pkg, { publish: false });
+    }
+
     const published: string[] = [];
-    for (const pkgMeta of PACKAGES) {
-      const pkg = getPackageConfig(pkgMeta.id);
+    for (const pkg of configs) {
       try {
-        preparePackage(pkg, { publish: true, tag });
+        console.log(
+          `\n=== Publishing ${pkg.label}: ${pkg.manifest.name}@${pkg.manifest.version} ===`,
+        );
+        publishPackage(pkg, tag);
         published.push(`${pkg.manifest.name}@${pkg.manifest.version}`);
       } catch (error) {
         console.error("\n=== Publish summary ===");
@@ -502,7 +561,10 @@ function main(): void {
     return;
   }
 
-  preparePackage(getPackageConfig(command), { publish: true, tag });
+  preparePackage(getPackageConfig(command), {
+    publish: true,
+    ...(tag !== undefined ? { tag } : {}),
+  });
 }
 
 try {

@@ -1,6 +1,6 @@
 {
   "name": "@zealakit/progress-vue",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "private": false,
   "description": "Accessible, zero-dependency headless ProgressBar, ProgressCircle, and Stepper primitives for Vue.",
   "keywords": [
@@ -52,13 +52,13 @@
   "dependencies": {},
   "peerDependencies": {
     "@zealakit/progress": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "@zealakit/ui-engine": "^1.0.0-beta.3",
     "vue": "^3.5.0"
   },
   "devDependencies": {
     "@vue/test-utils": "^2.6.0",
     "@zealakit/progress": "workspace:^",
-    "@zealakit/ui-engine": "^1.0.0-beta.2",
+    "@zealakit/ui-engine": "^1.0.0-beta.3",
     "happy-dom": "^21.0.4",
     "vue": "^3.5.47"
   },
