@@ -1,6 +1,6 @@
 {
   "name": "progress",
-  "version": "1.0.0-beta.1",
+  "version": "1.0.0-beta.2",
   "private": true,
   "description": "Accessible, zero-dependency headless progress indicators and stepper primitives for modern UIs.",
   "keywords": [
@@ -47,7 +47,7 @@
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "test:scripts": "node --test scripts/tests/*.test.mjs",
-    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm test:step-1b && pnpm lint && pnpm format:check && pnpm check:engine-usage && pnpm check:dom-private && pnpm check:html-sinks && pnpm check:internal-leak && pnpm check:file-names && pnpm check:size-regression && pnpm check:isolation && pnpm test:scripts",
+    "check": "pnpm build && pnpm typecheck && pnpm test && pnpm test:step-1b && pnpm lint && pnpm format:check && pnpm readme:check && pnpm check:engine-usage && pnpm check:dom-private && pnpm check:html-sinks && pnpm check:internal-leak && pnpm check:file-names && pnpm check:size-regression && pnpm check:isolation && pnpm test:scripts",
     "clean": "pnpm -r exec rm -rf dist .next && rm -rf artifacts",
     "npm:publish:check": "pnpm check:local-engine && node --strip-types scripts/npm-publish.ts check",
     "npm:publish:core": "pnpm check:local-engine && node --strip-types scripts/npm-publish.ts core",

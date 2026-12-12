@@ -136,7 +136,7 @@ function parseCommand(argv: string[]): ParsedArgs {
     }
     if (arg.startsWith("--tag=")) {
       tag = arg.slice("--tag=".length);
-      if (!tag) {
+      if (!tag || tag.startsWith("-")) {
         fail("Missing value for --tag=.");
       }
       continue;
@@ -328,6 +328,9 @@ function checkVersionAvailability(pkg: PackageConfig): void {
   );
 
   if (result.status === 0) {
+    if (result.stdout.trim().length === 0) {
+      return;
+    }
     fail(
       `${name}@${version} already exists on npm. Bump the version in ${pkg.packageJsonPath} before publishing.`,
     );
@@ -343,8 +346,23 @@ function checkVersionAvailability(pkg: PackageConfig): void {
   );
 }
 
+function collectExportTargets(value: unknown, targets: Set<string>): void {
+  if (typeof value === "string") {
+    if (value.startsWith("./")) {
+      targets.add(value.slice(2));
+    }
+    return;
+  }
+  if (value && typeof value === "object") {
+    for (const entry of Object.values(value as Record<string, unknown>)) {
+      collectExportTargets(entry, targets);
+    }
+  }
+}
+
 function assertBuiltEntryPoints(pkg: PackageConfig): void {
-  const required = ["dist/index.js", "dist/index.d.ts"];
+  const required = new Set<string>(["dist/index.js", "dist/index.d.ts"]);
+  collectExportTargets(pkg.manifest.exports, required);
   for (const relativePath of required) {
     const absolutePath = path.join(pkg.packageDir, relativePath);
     if (!fs.existsSync(absolutePath)) {
@@ -364,7 +382,12 @@ function runPackageChecks(pkg: PackageConfig): void {
 }
 
 function previewPackage(pkg: PackageConfig): void {
-  runInherited("npm", ["pack", "--dry-run"], pkg.packageDir);
+  const tempDir = fs.mkdtempSync(path.join(os.tmpdir(), "progress-check-"));
+  try {
+    packCleanTarball(pkg, tempDir);
+  } finally {
+    fs.rmSync(tempDir, { recursive: true, force: true });
+  }
 }
 
 function packCleanTarball(pkg: PackageConfig, destDir: string): string {
@@ -401,7 +424,7 @@ function packCleanTarball(pkg: PackageConfig, destDir: string): string {
     ] as const) {
       const deps = manifest[section] as Record<string, string> | undefined;
       for (const [dep, range] of Object.entries(deps ?? {})) {
-        if (/^(workspace|link|file):/.test(range)) {
+        if (/^(workspace|link|file|catalog|patch|portal):/.test(range)) {
           fail(
             `${name}: ${section}.${dep} has unresolved protocol "${range}" in packed manifest.`,
           );
@@ -415,7 +438,15 @@ function packCleanTarball(pkg: PackageConfig, destDir: string): string {
       ["pack", pkgRoot, "--ignore-scripts", "--pack-destination", destDir],
       PROJECT_ROOT,
     );
-    return path.join(destDir, tarballName);
+    const cleanTarballs = fs
+      .readdirSync(destDir)
+      .filter((entry) => entry.endsWith(".tgz"));
+    if (cleanTarballs.length !== 1 || !cleanTarballs[0]) {
+      fail(
+        `Expected 1 clean packed tarball for ${name}, found ${cleanTarballs.length}.`,
+      );
+    }
+    return path.join(destDir, cleanTarballs[0]);
   } finally {
     fs.rmSync(staging, { recursive: true, force: true });
   }
@@ -482,8 +513,6 @@ function main(): void {
   const { command, tag } = parseCommand(process.argv.slice(2));
   process.chdir(PROJECT_ROOT);
 
-  const npmUser = checkNpmAuthentication();
-  console.log(`npm user: ${npmUser}`);
   console.log(`repository: ${PROJECT_ROOT}`);
 
   if (command === "check") {
@@ -494,15 +523,22 @@ function main(): void {
     return;
   }
 
+  const npmUser = checkNpmAuthentication();
+  console.log(`npm user: ${npmUser}`);
+
   if (command === "all") {
+    const configs = PACKAGES.map((pkgMeta) => getPackageConfig(pkgMeta.id));
+    for (const pkg of configs) {
+      preparePackage(pkg, { publish: false });
+    }
+
     const published: string[] = [];
-    for (const pkgMeta of PACKAGES) {
-      const pkg = getPackageConfig(pkgMeta.id);
+    for (const pkg of configs) {
       try {
-        preparePackage(pkg, {
-          publish: true,
-          ...(tag !== undefined ? { tag } : {}),
-        });
+        console.log(
+          `\n=== Publishing ${pkg.label}: ${pkg.manifest.name}@${pkg.manifest.version} ===`,
+        );
+        publishPackage(pkg, tag);
         published.push(`${pkg.manifest.name}@${pkg.manifest.version}`);
       } catch (error) {
         console.error("\n=== Publish summary ===");

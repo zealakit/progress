@@ -2,19 +2,19 @@
   "note": "gzip bytes of each published entry (X31). Regenerate with --write.",
   "packages": {
     "@zealakit/progress": {
-      "gzip": 14631
+      "gzip": 14719
     },
     "@zealakit/progress-react": {
-      "gzip": 3747
+      "gzip": 3803
     },
     "@zealakit/progress-svelte": {
-      "gzip": 871
+      "gzip": 3726
     },
     "@zealakit/progress-vanilla": {
-      "gzip": 2927
+      "gzip": 3154
     },
     "@zealakit/progress-vue": {
-      "gzip": 3576
+      "gzip": 3762
     }
   }
 }

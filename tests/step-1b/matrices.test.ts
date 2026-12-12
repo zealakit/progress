@@ -21,6 +21,7 @@ describe("step-1b compliance matrices", () => {
       }>;
     };
 
+    assert.ok(matrix.rows.length > 0, "apg-matrix.json must not be empty");
     for (const row of matrix.rows) {
       assert.equal(row.status, "covered", `Row ${row.id} is not covered`);
       for (const [adapter, ref] of Object.entries(row.adapters)) {
@@ -51,13 +52,18 @@ describe("step-1b compliance matrices", () => {
       rows: Array<{ id: string; status: string; test: string }>;
     };
 
+    assert.ok(matrix.rows.length > 0, "nesting-matrix.json must not be empty");
     for (const row of matrix.rows) {
       assert.equal(row.status, "covered", `Nesting row ${row.id} not covered`);
       const [filePath, testName] = row.test.split(" :: ");
-      assert.ok(filePath && testName);
+      assert.ok(filePath && testName, `Malformed ref in nesting row ${row.id}`);
       const full = path.join(rootDir, filePath);
       assert.equal(existsSync(full), true, `Missing test file: ${filePath}`);
-      assert.equal(readFileSync(full, "utf8").includes(testName), true);
+      assert.equal(
+        readFileSync(full, "utf8").includes(testName),
+        true,
+        `Missing test title "${testName}" in ${filePath}`,
+      );
     }
   });
 });
