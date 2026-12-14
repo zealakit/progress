@@ -54,10 +54,10 @@
   "types": "./dist/index.d.ts",
   "dependencies": {},
   "peerDependencies": {
-    "@zealakit/ui-engine": "^1.0.0-beta.3"
+    "@zealakit/ui-engine": "^1.0.0-beta.4"
   },
   "devDependencies": {
-    "@zealakit/ui-engine": "^1.0.0-beta.3",
+    "@zealakit/ui-engine": "^1.0.0-beta.4",
     "happy-dom": "^21.0.4"
   },
   "publishConfig": {

@@ -31,7 +31,7 @@
   "dependencies": {
     "@zealakit/progress": "workspace:^",
     "@zealakit/progress-vanilla": "workspace:*",
-    "@zealakit/ui-engine": "^1.0.0-beta.3"
+    "@zealakit/ui-engine": "^1.0.0-beta.4"
   },
   "devDependencies": {
     "typescript": "^5.9.3",
