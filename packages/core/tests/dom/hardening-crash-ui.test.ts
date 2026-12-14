@@ -87,14 +87,16 @@ describe("TEST-PR-CRASH — Core Crash-UI & Resilience Regression Suite", () => 
     ctrl.goTo(hostileIds.length - 1);
     assert.equal(ctrl.getState().activeStep, hostileIds.length - 1);
 
-    // Ensure toReactProps does not collide with Object.prototype keys.
-    const mapped = toReactProps({
-      toString: "safe",
-      constructor: "safe",
-      tabindex: 0,
-    });
+    // Ensure toReactProps does not collide with Object.prototype keys and drops prototype-chain keys.
+    const mapped = toReactProps(
+      JSON.parse(
+        '{"toString":"safe","constructor":"filtered","prototype":"filtered","__proto__":{"polluted":true},"tabindex":0}',
+      ) as Record<string, unknown>,
+    );
     assert.equal(mapped["toString"], "safe");
-    assert.equal(mapped["constructor"], "safe");
+    assert.equal(Object.hasOwn(mapped, "constructor"), false);
+    assert.equal(Object.hasOwn(mapped, "prototype"), false);
+    assert.equal(Object.hasOwn(mapped, "__proto__"), false);
     assert.equal(mapped["tabIndex"], 0);
     assert.equal(({} as Record<string, unknown>)["polluted"], undefined);
   });

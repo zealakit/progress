@@ -233,6 +233,18 @@ export function attachStepper(
     }
   };
 
+  const clearPress = (): void => {
+    if (typeof window !== "undefined") {
+      window.removeEventListener("pointerup", clearPress);
+      window.removeEventListener("pointercancel", clearPress);
+    }
+    if (destroyed) {
+      return;
+    }
+    spacePressedIndex = -1;
+    controller.dispatch({ type: "PRESS", index: -1 });
+  };
+
   const onPointerDown = (event: PointerEvent): void => {
     if (!isPrimaryPointer(event) || !isOwnedElement(root, event.target)) {
       return;
@@ -243,17 +255,13 @@ export function attachStepper(
     if (trigger && isOwnedElement(root, trigger)) {
       const index = readTriggerIndex(trigger);
       if (index >= 0) {
+        if (typeof window !== "undefined") {
+          window.addEventListener("pointerup", clearPress, { once: true });
+          window.addEventListener("pointercancel", clearPress, { once: true });
+        }
         controller.dispatch({ type: "PRESS", index });
       }
     }
-  };
-
-  const clearPress = (): void => {
-    if (destroyed) {
-      return;
-    }
-    spacePressedIndex = -1;
-    controller.dispatch({ type: "PRESS", index: -1 });
   };
 
   const onFocusIn = (event: FocusEvent): void => {
@@ -353,6 +361,10 @@ export function attachStepper(
     destroy() {
       if (destroyed) {
         return;
+      }
+      if (typeof window !== "undefined") {
+        window.removeEventListener("pointerup", clearPress);
+        window.removeEventListener("pointercancel", clearPress);
       }
       destroyed = true;
       root.removeEventListener("keydown", onKeyDown);

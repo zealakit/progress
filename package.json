@@ -1,6 +1,6 @@
 {
   "name": "progress",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "private": true,
   "description": "Accessible, zero-dependency headless progress indicators and stepper primitives for modern UIs.",
   "keywords": [

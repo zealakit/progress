@@ -13,16 +13,30 @@ export const REACT_PROP_NAMES: Readonly<Record<string, string>> = Object.freeze(
   },
 );
 
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
 /** Map DOM-shaped getter output to React props (camelCase where React expects it). */
 export function toReactProps(
   props: Readonly<Record<string, unknown>>,
 ): Record<string, unknown> {
-  const mapped: Record<string, unknown> = {};
+  const out: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(props)) {
-    const targetKey = Object.hasOwn(REACT_PROP_NAMES, key)
+    const mapped = Object.hasOwn(REACT_PROP_NAMES, key)
       ? (REACT_PROP_NAMES[key] as string)
-      : key;
-    mapped[targetKey] = value;
+      : undefined;
+    const targetKey = mapped ?? key;
+    if (FORBIDDEN_KEYS.has(targetKey)) {
+      continue;
+    }
+    if (mapped !== undefined && Object.hasOwn(props, mapped)) {
+      continue;
+    }
+    Object.defineProperty(out, targetKey, {
+      value,
+      enumerable: true,
+      writable: true,
+      configurable: true,
+    });
   }
-  return mapped;
+  return out;
 }

@@ -49,9 +49,16 @@ function collectRoots(scope: ParentNode, selector: string): HTMLElement[] {
 export function createProgress(
   input?: CreateProgressOptions | ParentNode | null,
 ): ProgressController {
+  if (typeof document === "undefined") {
+    return {
+      destroy() {},
+      refresh() {},
+    };
+  }
   let bars: ProgressBarInstance[] = [];
   let circles: ProgressCircleInstance[] = [];
   let steppers: StepperInstance[] = [];
+  let destroyed = false;
 
   const bind = (): void => {
     const scope = resolveRoot(input);
@@ -73,6 +80,10 @@ export function createProgress(
   };
 
   const destroy = (): void => {
+    if (destroyed) {
+      return;
+    }
+    destroyed = true;
     for (const b of bars) {
       b.destroy();
       initializedRoots.delete(b.root);
@@ -95,7 +106,33 @@ export function createProgress(
   return {
     destroy,
     refresh() {
-      destroy();
+      if (destroyed) {
+        return;
+      }
+      bars = bars.filter((b) => {
+        if (!b.root.isConnected) {
+          b.destroy();
+          initializedRoots.delete(b.root);
+          return false;
+        }
+        return true;
+      });
+      circles = circles.filter((c) => {
+        if (!c.root.isConnected) {
+          c.destroy();
+          initializedRoots.delete(c.root);
+          return false;
+        }
+        return true;
+      });
+      steppers = steppers.filter((s) => {
+        if (!s.root.isConnected) {
+          s.destroy();
+          initializedRoots.delete(s.root);
+          return false;
+        }
+        return true;
+      });
       bind();
     },
   };

@@ -115,19 +115,27 @@ export function createStepperController(
     const transition = stepperReducer(prev, event);
 
     if (controllable.isControlled()) {
-      if (transition.didStepChange) {
-        onActiveStepChange?.(
-          transition.state.activeStep,
-          buildDetails(transition.state, prev.activeStep),
-        );
+      const isProposal =
+        event.type === "NEXT" ||
+        event.type === "PREV" ||
+        event.type === "GO_TO" ||
+        event.type === "COMPLETE" ||
+        event.type === "RESET";
+      if (isProposal) {
+        if (transition.didStepChange) {
+          onActiveStepChange?.(
+            transition.state.activeStep,
+            buildDetails(transition.state, prev.activeStep),
+          );
+        }
+        if (transition.didComplete) {
+          onComplete?.(buildDetails(transition.state, prev.activeStep));
+        }
+        if (event.type === "RESET") {
+          onReset?.();
+        }
+        return;
       }
-      if (transition.didComplete) {
-        onComplete?.(buildDetails(transition.state, prev.activeStep));
-      }
-      if (event.type === "RESET") {
-        onReset?.();
-      }
-      // Keep non-activeStep metadata (step flags, transient hover/focus) in store.
       store.set({
         ...transition.state,
         activeStep: prev.activeStep,

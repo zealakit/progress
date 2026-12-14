@@ -3,12 +3,13 @@ import type {
   StepperController,
   StepperState,
 } from "@zealakit/progress";
-import { createContext, useContext } from "react";
+import { createContext, useContext, type RefObject } from "react";
 
 export type StepperContextValue = {
   readonly controller: StepperController;
   readonly state: StepperState;
   readonly baseId: string;
+  readonly listRef?: RefObject<HTMLOListElement | null>;
   readonly registerStep: (
     index: number,
     descriptor: StepDescriptor,
