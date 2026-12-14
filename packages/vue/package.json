@@ -1,6 +1,6 @@
 {
   "name": "@zealakit/progress-vue",
-  "version": "1.0.0-beta.2",
+  "version": "1.0.0-beta.3",
   "private": false,
   "description": "Accessible, zero-dependency headless ProgressBar, ProgressCircle, and Stepper primitives for Vue.",
   "keywords": [
