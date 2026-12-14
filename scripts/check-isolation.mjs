@@ -24,9 +24,12 @@ const COMPONENTS = [
   "datagrid",
   "treeview",
   "quill",
+  "progress",
+  "media",
+  "pdf",
 ].filter((name) => name !== SELF);
 const NAMES = COMPONENTS.join("|");
-const PATTERN = new RegExp(`@zealakit/(?:${NAMES})(?![a-zA-Z0-9-])`, "g");
+const PATTERN = new RegExp(`@zealakit/(?:${NAMES})(?![a-zA-Z0-9])`, "g");
 const SIBLING_PATH = new RegExp(
   `(?:^|[^\\w.-])(?:\\.\\./)+(?:${NAMES})(?=[/\\\\\\s"\x27\x60),;]|$)`,
   "g",
@@ -47,6 +50,7 @@ const SKIP_DIRS = new Set([
 const SKIP_FILE =
   /(^|\/)(README[^/]*|CHANGELOG[^/]*|pnpm-lock\.yaml|package-lock\.json|yarn\.lock|bun\.lockb|.*\.tsbuildinfo)$/i;
 const DOC_DIR = /(^|\/)(plans|docs|_plans)(\/|$)/;
+const DOC_EXT = /\.(md|mdx)$/i;
 
 function* walk(dir, seen = new Set()) {
   let real;
@@ -89,7 +93,7 @@ const hits = [];
 
 for (const { file, read } of walk(rootDir)) {
   const rel = path.relative(rootDir, file).split(path.sep).join("/");
-  if (SKIP_FILE.test(rel) || DOC_DIR.test(rel)) continue;
+  if (SKIP_FILE.test(rel) || (DOC_DIR.test(rel) && DOC_EXT.test(rel))) continue;
   if (rel === "scripts/check-isolation.mjs") continue;
   const text = readFileSync(read, "utf8");
   for (const match of text.matchAll(PATTERN)) {

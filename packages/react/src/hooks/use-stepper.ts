@@ -9,6 +9,7 @@ import {
   type AttachStepperHandle,
 } from "@zealakit/progress/attach";
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -63,9 +64,13 @@ export function useStepper(
     };
   }, [controller, refs?.rootRef, refs?.listRef]);
 
+  const refresh = useCallback(() => {
+    attachRef.current?.refresh();
+  }, []);
+
   return {
     controller,
     state,
-    refresh: () => attachRef.current?.refresh(),
+    refresh,
   };
 }

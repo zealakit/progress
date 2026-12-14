@@ -79,6 +79,13 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
       () => new Set(),
     );
     const flushScheduledRef = useRef(false);
+    const mountedRef = useRef(true);
+    useIsomorphicLayoutEffect(() => {
+      mountedRef.current = true;
+      return () => {
+        mountedRef.current = false;
+      };
+    }, []);
 
     const options = withoutUndefined({
       steps,
@@ -111,6 +118,9 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
       flushScheduledRef.current = true;
       queueMicrotask(() => {
         flushScheduledRef.current = false;
+        if (!mountedRef.current) {
+          return;
+        }
         if (steps === undefined) {
           const maxIndex = Math.max(
             -1,
@@ -170,6 +180,7 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
         controller,
         state,
         baseId,
+        listRef,
         registerStep,
         registerContent,
         hasContent,
@@ -179,6 +190,7 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
         controller,
         state,
         baseId,
+        listRef,
         registerStep,
         registerContent,
         hasContent,
@@ -191,15 +203,17 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
       rest,
     );
 
+    const setRootRef = useCallback(
+      (node: HTMLDivElement | null) => {
+        rootRef.current = node;
+        assignRef(forwardedRef, node);
+      },
+      [rootRef, forwardedRef],
+    );
+
     return (
       <StepperContext.Provider value={ctxValue}>
-        <div
-          {...rootProps}
-          ref={(node) => {
-            rootRef.current = node;
-            assignRef(forwardedRef, node);
-          }}
-        >
+        <div {...rootProps} ref={setRootRef}>
           {children}
         </div>
       </StepperContext.Provider>
@@ -209,10 +223,19 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
 
 export const StepperList = forwardRef<HTMLOListElement, StepperListProps>(
   ({ children, ...rest }, forwardedRef) => {
-    const { controller } = useStepperContext("StepperList");
+    const { controller, listRef } = useStepperContext("StepperList");
     const props = mergeProps(toReactProps(controller.getListProps()), rest);
+    const setListRef = useCallback(
+      (node: HTMLOListElement | null) => {
+        if (listRef) {
+          listRef.current = node;
+        }
+        assignRef(forwardedRef, node);
+      },
+      [listRef, forwardedRef],
+    );
     return (
-      <ol {...props} ref={forwardedRef}>
+      <ol {...props} ref={setListRef}>
         {children}
       </ol>
     );

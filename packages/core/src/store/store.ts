@@ -19,16 +19,24 @@ export function createStore<S extends object>(initial: S): Store<S> {
   const listeners = new Set<Listener<S>>();
   let depth = 0;
   let dirty = false;
+  let flushing = false;
 
   function flush(): void {
-    if (depth > 0 || !dirty) {
+    if (depth > 0 || !dirty || flushing) {
       return;
     }
-    dirty = false;
-    for (const listener of Array.from(listeners)) {
-      if (listeners.has(listener)) {
-        listener(state);
+    flushing = true;
+    try {
+      while (dirty) {
+        dirty = false;
+        for (const listener of Array.from(listeners)) {
+          if (listeners.has(listener)) {
+            listener(state);
+          }
+        }
       }
+    } finally {
+      flushing = false;
     }
   }
 
