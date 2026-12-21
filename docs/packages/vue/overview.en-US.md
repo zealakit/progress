@@ -6,7 +6,7 @@
 
 Accessible, headless `ProgressBar`, `ProgressCircle`, and `Stepper` components for Vue 3.5+.
 
-> **Note** Requires `@zealakit/ui-engine` (`^1.0.0-beta.4`) and `@zealakit/progress` as peer dependencies.
+> **Note** Requires `@zealakit/ui-engine` (`^1.0.0`) and `@zealakit/progress` as peer dependencies.
 
 ## Installation
 

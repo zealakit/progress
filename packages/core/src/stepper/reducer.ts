@@ -232,6 +232,7 @@ export function stepperReducer(
       if (
         prev.disabled ||
         prev.steps.length === 0 ||
+        prev.activeStep < 0 ||
         prev.activeStep >= prev.steps.length
       ) {
         return noChange();
@@ -254,6 +255,9 @@ export function stepperReducer(
     }
 
     case "RESET": {
+      if (prev.disabled) {
+        return noChange();
+      }
       const steps = event.initialSteps.map((s) => ({ ...s }));
       const activeStep = resolveInitialActiveStep(
         steps,
@@ -267,6 +271,8 @@ export function stepperReducer(
           activeStep,
           hoveredIndex: -1,
           pressedIndex: -1,
+          focusedIndex: -1,
+          focusVisibleIndex: -1,
         },
         didStepChange: activeStep !== prev.activeStep,
         didComplete: false,
@@ -347,6 +353,8 @@ export function stepperReducer(
         disabled: event.disabled,
         hoveredIndex: event.disabled ? -1 : prev.hoveredIndex,
         pressedIndex: event.disabled ? -1 : prev.pressedIndex,
+        focusedIndex: event.disabled ? -1 : prev.focusedIndex,
+        focusVisibleIndex: event.disabled ? -1 : prev.focusVisibleIndex,
       });
     }
 

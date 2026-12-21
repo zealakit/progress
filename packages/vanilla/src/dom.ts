@@ -52,7 +52,10 @@ export function syncElementProps(
       }
       continue;
     }
-    element.setAttribute(key, String(value));
+    const str = String(value);
+    if (element.getAttribute(key) !== str) {
+      element.setAttribute(key, str);
+    }
   }
 }
 

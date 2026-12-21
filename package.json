@@ -1,6 +1,6 @@
 {
   "name": "progress",
-  "version": "1.0.0-beta.3",
+  "version": "1.0.0",
   "private": true,
   "description": "Accessible, zero-dependency headless progress indicators and stepper primitives for modern UIs.",
   "keywords": [
@@ -72,9 +72,9 @@
     "monitor": "node --strip-types monitor/server.ts"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
-    "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "@types/node": "^26.6.12",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "typescript": "^6.0.3"
   }
 }

@@ -1,6 +1,7 @@
 import {
   defineComponent,
   h,
+  inject,
   mergeProps,
   onBeforeUnmount,
   onMounted,
@@ -183,10 +184,15 @@ export const StepperSeparator = defineComponent({
   },
   setup(props, { attrs }) {
     const { controller, state } = useStepperContext("StepperSeparator");
-    const stepCtx = useStepperStepContext("StepperSeparator");
+    const stepCtx = inject(StepperStepContextKey, null);
     return () => {
       void state.value;
-      const idx = props.index ?? stepCtx.index;
+      const idx = props.index ?? stepCtx?.index;
+      if (idx === undefined) {
+        throw new Error(
+          "<StepperSeparator> requires an `index` prop or must be rendered inside <StepperStep>.",
+        );
+      }
       return h("div", mergeProps(controller.getSeparatorProps(idx), attrs));
     };
   },

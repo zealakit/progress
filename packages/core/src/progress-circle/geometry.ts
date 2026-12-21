@@ -48,9 +48,9 @@ export function computeCircleGeometry(
   const viewBox = `0 0 ${round(size, 4)} ${round(size, 4)}`;
   const strokeDasharray = circumference;
   const strokeDashoffset =
-    input.ratio === null
+    input.ratio === null || !Number.isFinite(input.ratio)
       ? undefined
-      : round(circumference * (1 - input.ratio), 4);
+      : round(circumference * (1 - Math.min(1, Math.max(0, input.ratio))), 4);
 
   return {
     size,

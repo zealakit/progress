@@ -23,7 +23,7 @@ export type StepperStepContextValue = {
 };
 
 const STEPPER_KEY = Symbol("zealakit-svelte-stepper");
-const STEP_KEY = Symbol("zealakit-svelte-stepper-step");
+export const STEPPER_STEP_KEY = Symbol("zealakit-svelte-stepper-step");
 
 export function setStepperContext(value: StepperContextValue): void {
   setContext(STEPPER_KEY, value);
@@ -38,13 +38,13 @@ export function getStepperContext(componentName: string): StepperContextValue {
 }
 
 export function setStepperStepContext(value: StepperStepContextValue): void {
-  setContext(STEP_KEY, value);
+  setContext(STEPPER_STEP_KEY, value);
 }
 
 export function getStepperStepContext(
   componentName: string,
 ): StepperStepContextValue {
-  const ctx = getContext<StepperStepContextValue | undefined>(STEP_KEY);
+  const ctx = getContext<StepperStepContextValue | undefined>(STEPPER_STEP_KEY);
   if (!ctx) {
     throw new Error(
       `<${componentName}> must be rendered inside <StepperStep>.`,

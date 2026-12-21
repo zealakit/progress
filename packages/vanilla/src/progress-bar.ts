@@ -94,6 +94,7 @@ export function initProgressBar(
   const unsub = controller.store.subscribe(syncDom);
   const detach = attachProgressBar({ root, indicator, controller });
 
+  let currentOptions = mergedOptions;
   let destroyed = false;
   return {
     root,
@@ -101,13 +102,14 @@ export function initProgressBar(
     setValue: (next) => controller.setValue(next),
     reset: () => controller.reset(),
     update(nextOptions) {
-      controller.sync({
-        ...mergedOptions,
+      currentOptions = {
+        ...currentOptions,
         ...nextOptions,
         ...(labelId !== undefined
           ? { labelId: nextOptions.labelId ?? labelId }
           : {}),
-      });
+      };
+      controller.sync(currentOptions);
     },
     destroy() {
       if (destroyed) return;

@@ -6,7 +6,7 @@
 
 Accessible, headless `ProgressBar`, `ProgressCircle`, and `Stepper` components for React 18+ and 19+.
 
-> **Note** Requires `@zealakit/ui-engine` (`^1.0.0-beta.4`) and `@zealakit/progress` as peer dependencies.
+> **Note** Requires `@zealakit/ui-engine` (`^1.0.0`) and `@zealakit/progress` as peer dependencies.
 
 ## Installation
 
@@ -85,7 +85,7 @@ export function OnboardingStepper() {
 
 ## Next.js App Router
 
-This package does **not** ship with a top-level `"use client"` directive. Add `"use client"` to the component file that imports `@zealakit/progress-react`.
+This package ships with a top-level `"use client"` directive so it can be imported directly inside React Server Components and Next.js App Router client boundaries.
 
 ## Styling Hooks
 

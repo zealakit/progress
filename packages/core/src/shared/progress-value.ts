@@ -75,7 +75,7 @@ export function resolveProgressSnapshot(
   }
 
   const raw = input.value;
-  if (Number.isNaN(raw)) {
+  if (typeof raw !== "number" || Number.isNaN(raw)) {
     devWarn(
       "NAN_VALUE",
       "Progress received NaN value; falling back to indeterminate.",
@@ -94,7 +94,10 @@ export function resolveProgressSnapshot(
     clamped = Math.min(max, Math.max(min, raw));
   }
 
-  const rawRatio = (clamped - min) / (max - min);
+  const span = max - min;
+  const rawRatio = Number.isFinite(span)
+    ? (clamped - min) / span
+    : (clamped / 2 - min / 2) / (max / 2 - min / 2);
   const ratio = round(rawRatio, 4);
   const percentage = round(rawRatio * 100, 2);
   const isComplete = clamped >= max;

@@ -90,6 +90,7 @@ export const Stepper = defineComponent({
     const registeredSteps = new Map<number, StepDescriptor>();
     const contentIndices = ref<Set<number>>(new Set());
     let flushScheduled = false;
+    let unmounted = false;
 
     const hasControlledStep = (): boolean =>
       "activeStep" in (instance?.vnode.props ?? {}) ||
@@ -141,8 +142,14 @@ export const Stepper = defineComponent({
       flushScheduled = true;
       queueMicrotask(() => {
         flushScheduled = false;
-        if (props.steps === undefined) {
-          const maxIndex = Math.max(-1, ...Array.from(registeredSteps.keys()));
+        if (unmounted) {
+          return;
+        }
+        if (props.steps === undefined && props.stepCount === undefined) {
+          let maxIndex = -1;
+          for (const k of registeredSteps.keys()) {
+            if (k > maxIndex) maxIndex = k;
+          }
           const nextSteps: StepDescriptor[] =
             maxIndex >= 0
               ? Array.from(
@@ -198,6 +205,7 @@ export const Stepper = defineComponent({
     });
 
     onBeforeUnmount(() => {
+      unmounted = true;
       attachHandle?.destroy();
       unsub();
     });

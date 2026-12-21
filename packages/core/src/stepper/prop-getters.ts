@@ -26,7 +26,6 @@ import {
 } from "./reducer.js";
 import type { StepperState } from "./state.js";
 import {
-  resolveSeparatorStatus,
   resolveStepStatus,
   type SeparatorStatus,
   type StepStatus,
@@ -63,7 +62,36 @@ export function getStepSnapshot(
 }
 
 export function getAllStepStatuses(state: StepperState): readonly StepStatus[] {
-  return state.steps.map((_, i) => getStepSnapshot(state, i).status);
+  const ctx = {
+    activeStep: state.activeStep,
+    linear: state.linear,
+    stepperDisabled: state.disabled,
+  };
+  return state.steps.map((step, i) => resolveStepStatus(i, step, ctx));
+}
+
+export function resolveSeparatorStatusAt(
+  state: StepperState,
+  index: number,
+): SeparatorStatus {
+  const ctx = {
+    activeStep: state.activeStep,
+    linear: state.linear,
+    stepperDisabled: state.disabled,
+  };
+  const current = resolveStepStatus(index, state.steps[index] ?? {}, ctx);
+  if (current === "error") return "error";
+  if (current === "completed") return "completed";
+  if (current === "active") return "active";
+  if (current === "disabled") {
+    const next = resolveStepStatus(
+      index + 1,
+      state.steps[index + 1] ?? {},
+      ctx,
+    );
+    if (next === "disabled") return "disabled";
+  }
+  return "upcoming";
 }
 
 export function isStepperComplete(state: StepperState): boolean {
@@ -235,8 +263,7 @@ export function getStepperSeparatorProps(
   state: StepperState,
   index: number,
 ): Record<string, unknown> {
-  const statuses = getAllStepStatuses(state);
-  const sepStatus: SeparatorStatus = resolveSeparatorStatus(index, statuses);
+  const sepStatus: SeparatorStatus = resolveSeparatorStatusAt(state, index);
   return {
     [ATTR_SLOT]: PROGRESS_SLOTS.stepperSeparator,
     "aria-hidden": "true",

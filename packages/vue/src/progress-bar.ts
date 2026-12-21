@@ -8,7 +8,6 @@ import { attachProgressBar } from "@zealakit/progress/attach";
 import type { Politeness } from "@zealakit/ui-engine";
 import {
   defineComponent,
-  getCurrentInstance,
   h,
   mergeProps,
   onBeforeUnmount,
@@ -63,7 +62,6 @@ export const ProgressBar = defineComponent({
     ) => true,
   },
   setup(props, { attrs, slots, emit }) {
-    const instance = getCurrentInstance();
     const generatedLabelId = useId();
     const resolvedLabelId = props.labelId ?? generatedLabelId;
     const registeredLabelId = ref<string | undefined>(undefined);
@@ -79,8 +77,7 @@ export const ProgressBar = defineComponent({
       };
     };
 
-    const hasControlledValue = (): boolean =>
-      "value" in (instance?.vnode.props ?? {}) || props.value !== undefined;
+    const hasControlledValue = (): boolean => props.value !== undefined;
 
     const buildOptions = () => ({
       ...(hasControlledValue() ? { value: props.value ?? null } : {}),

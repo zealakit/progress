@@ -29,8 +29,8 @@ for (const script of [
 }
 
 test("expectedEnginePeer returns caret for public and exact for /internal", () => {
-  assert.equal(expectedEnginePeer(false), "^1.0.0-beta.4");
-  assert.equal(expectedEnginePeer(true), "1.0.0-beta.4");
+  assert.equal(expectedEnginePeer(false), "^1.0.0");
+  assert.equal(expectedEnginePeer(true), "1.0.0");
 });
 
 test("sizeBudget caps growth at min(1 KB, 10%)", () => {

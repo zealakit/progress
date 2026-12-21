@@ -12,6 +12,24 @@ function composeHandlers(
   };
 }
 
+const FORBIDDEN_KEYS = new Set(["__proto__", "constructor", "prototype"]);
+
+function assignProp(
+  target: Record<string, unknown>,
+  key: string,
+  value: unknown,
+): void {
+  if (FORBIDDEN_KEYS.has(key)) {
+    return;
+  }
+  Object.defineProperty(target, key, {
+    value,
+    enumerable: true,
+    configurable: true,
+    writable: true,
+  });
+}
+
 /**
  * Merge engine-generated props with consumer JSX props:
  * - Engine `--progress-*` CSS vars are placed first, consumer `style` overrides second.
@@ -25,12 +43,12 @@ export function mergeProps(
 
   for (const [key, value] of Object.entries(engineProps)) {
     if (value !== undefined) {
-      merged[key] = value;
+      assignProp(merged, key, value);
     }
   }
 
   for (const [key, value] of Object.entries(userProps)) {
-    if (value === undefined) {
+    if (value === undefined || FORBIDDEN_KEYS.has(key)) {
       continue;
     }
     if (key === "style") {
@@ -42,7 +60,7 @@ export function mergeProps(
         typeof value === "object" && value !== null
           ? (value as CSSProperties)
           : undefined;
-      merged["style"] = { ...baseStyle, ...userStyle };
+      assignProp(merged, "style", { ...baseStyle, ...userStyle });
       continue;
     }
     if (
@@ -50,13 +68,17 @@ export function mergeProps(
       typeof value === "function" &&
       typeof merged[key] === "function"
     ) {
-      merged[key] = composeHandlers(
-        value as (e: unknown) => void,
-        merged[key] as (e: unknown) => void,
+      assignProp(
+        merged,
+        key,
+        composeHandlers(
+          value as (e: unknown) => void,
+          merged[key] as (e: unknown) => void,
+        ),
       );
       continue;
     }
-    merged[key] = value;
+    assignProp(merged, key, value);
   }
 
   return merged;

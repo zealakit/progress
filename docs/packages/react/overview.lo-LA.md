@@ -6,7 +6,7 @@
 
 ຄອມໂພເນັນ headless ທີ່ເຂົ້າເຖິງໄດ້ງ່າຍ `ProgressBar`, `ProgressCircle` ແລະ `Stepper` ສຳລັບ React 18+ ແລະ 19+.
 
-> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0-beta.4`) ແລະ `@zealakit/progress` ເປັນ peer dependencies.
+> **Note** ຕ້ອງການ `@zealakit/ui-engine` (`^1.0.0`) ແລະ `@zealakit/progress` ເປັນ peer dependencies.
 
 ## Installation
 
@@ -85,7 +85,7 @@ export function OnboardingStepper() {
 
 ## Next.js App Router
 
-ແພັກເກດນີ້**ບໍ່ໄດ້**ໃສ່ directive `"use client"` ໃນລະດັບເທິງສຸດ. ໃຫ້ເພີ່ມ `"use client"` ໃນໄຟລ໌ຄອມໂພເນັນທີ່ import `@zealakit/progress-react`.
+ແພັກເກດນີ້ມີ directive `"use client"` ໃນລະດັບເທິງສຸດ ເພື່ອສາມາດ import ໂດຍກົງໃນ React Server Components ແລະ ຂອບເຂດ client ຂອງ Next.js App Router ໄດ້.
 
 ## Styling Hooks
 

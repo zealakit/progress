@@ -148,6 +148,7 @@ export function initStepper(
   const unsub = controller.store.subscribe(syncDom);
   const attachHandle = attachStepper({ root, list: listEl, controller });
 
+  let currentOptions = mergedOptions;
   return {
     root,
     controller,
@@ -157,11 +158,11 @@ export function initStepper(
     reset: () => controller.reset(),
     refresh() {
       controller.setSteps(readStepDescriptors(root));
-      syncDom();
       attachHandle.refresh();
     },
     update(nextOptions) {
-      controller.sync({ ...mergedOptions, ...nextOptions });
+      currentOptions = { ...currentOptions, ...nextOptions };
+      controller.sync(currentOptions);
       attachHandle.refresh();
     },
     destroy() {

@@ -2,6 +2,7 @@ import { toReactProps, type StepDescriptor } from "@zealakit/progress";
 import {
   forwardRef,
   useCallback,
+  useContext,
   useEffect,
   useId,
   useLayoutEffect,
@@ -111,6 +112,13 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
       listRef,
     });
 
+    const stepsRef = useRef(steps);
+    const stepCountRef = useRef(stepCount);
+    useIsomorphicLayoutEffect(() => {
+      stepsRef.current = steps;
+      stepCountRef.current = stepCount;
+    }, [steps, stepCount]);
+
     const scheduleStepFlush = useCallback(() => {
       if (flushScheduledRef.current) {
         return;
@@ -121,11 +129,14 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
         if (!mountedRef.current) {
           return;
         }
-        if (steps === undefined) {
-          const maxIndex = Math.max(
-            -1,
-            ...Array.from(registeredStepsRef.current.keys()),
-          );
+        if (
+          stepsRef.current === undefined &&
+          stepCountRef.current === undefined
+        ) {
+          let maxIndex = -1;
+          for (const k of registeredStepsRef.current.keys()) {
+            if (k > maxIndex) maxIndex = k;
+          }
           const nextSteps: StepDescriptor[] =
             maxIndex >= 0
               ? Array.from(
@@ -137,7 +148,7 @@ const StepperRoot = forwardRef<HTMLDivElement, StepperProps>(
         }
         refresh();
       });
-    }, [controller, refresh, steps]);
+    }, [controller, refresh]);
 
     const registerStep = useCallback(
       (index: number, descriptor: StepDescriptor) => {
@@ -266,7 +277,7 @@ export const StepperStep = forwardRef<HTMLLIElement, StepperStepProps>(
 
     return (
       <StepperStepContext.Provider value={stepCtx}>
-        <li {...props} ref={forwardedRef}>
+        <li {...props} id={id} ref={forwardedRef}>
           {children}
         </li>
       </StepperStepContext.Provider>
@@ -359,8 +370,13 @@ export const StepperSeparator = forwardRef<
   StepperSeparatorProps
 >(({ index: explicitIndex, ...rest }, forwardedRef) => {
   const { controller } = useStepperContext("StepperSeparator");
-  const stepCtx = useStepperStepContext("StepperSeparator");
-  const index = explicitIndex ?? stepCtx.index;
+  const stepCtx = useContext(StepperStepContext);
+  const index = explicitIndex ?? stepCtx?.index;
+  if (index === undefined) {
+    throw new Error(
+      "<StepperSeparator> requires an `index` prop or must be rendered inside <Stepper.Step>.",
+    );
+  }
   const props = mergeProps(
     toReactProps(controller.getSeparatorProps(index)),
     rest,

@@ -1,5 +1,5 @@
 <script lang="ts">
-import { untrack } from "svelte";
+import { onDestroy, untrack } from "svelte";
 import {
   createStepperController,
   type StepDescriptor,
@@ -36,6 +36,10 @@ let {
 
 const registeredSteps = new Map<number, StepDescriptor>();
 let flushScheduled = false;
+let mounted = true;
+onDestroy(() => {
+  mounted = false;
+});
 
 const controller = untrack(() =>
   createStepperController({
@@ -116,8 +120,12 @@ const scheduleStepFlush = (): void => {
   flushScheduled = true;
   queueMicrotask(() => {
     flushScheduled = false;
-    if (steps === undefined) {
-      const maxIndex = Math.max(-1, ...Array.from(registeredSteps.keys()));
+    if (!mounted) return;
+    if (steps === undefined && stepCount === undefined) {
+      let maxIndex = -1;
+      for (const k of registeredSteps.keys()) {
+        if (k > maxIndex) maxIndex = k;
+      }
       const nextSteps: StepDescriptor[] =
         maxIndex >= 0
           ? Array.from(

@@ -39,6 +39,6 @@ const attrs = $derived.by(() => {
 });
 </script>
 
-<li {...attrs} {...rest}>
+<li {...attrs} {id} {...rest}>
   {@render children?.()}
 </li>

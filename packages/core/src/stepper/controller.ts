@@ -10,7 +10,6 @@ import {
 import {
   canStepperNext,
   canStepperPrev,
-  getAllStepStatuses,
   getNextTriggerProps,
   getPrevTriggerProps,
   getResetTriggerProps,
@@ -25,14 +24,11 @@ import {
   getStepperTitleProps,
   getStepperTriggerProps,
   isStepperComplete,
+  resolveSeparatorStatusAt,
 } from "./prop-getters.js";
 import { canGoToStep, stepperReducer, type StepperEvent } from "./reducer.js";
 import { createStepperState, type StepperState } from "./state.js";
-import {
-  resolveSeparatorStatus,
-  type SeparatorStatus,
-  type StepStatus,
-} from "./status.js";
+import { type SeparatorStatus, type StepStatus } from "./status.js";
 
 export type StepperController = {
   readonly store: Store<StepperState>;
@@ -170,8 +166,7 @@ export function createStepperController(
     canPrev: () => canStepperPrev(store.get()),
     isComplete: () => isStepperComplete(store.get()),
     getStepStatus: (index) => getStepSnapshot(store.get(), index).status,
-    getSeparatorStatus: (index) =>
-      resolveSeparatorStatus(index, getAllStepStatuses(store.get())),
+    getSeparatorStatus: (index) => resolveSeparatorStatusAt(store.get(), index),
     next: () => runEvent({ type: "NEXT" }),
     prev: () => runEvent({ type: "PREV" }),
     goTo: (index) => runEvent({ type: "GO_TO", index }),

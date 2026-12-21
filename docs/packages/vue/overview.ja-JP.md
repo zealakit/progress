@@ -6,7 +6,7 @@
 
 Vue 3.5+ 向けのアクセシブルなヘッドレス `ProgressBar`、`ProgressCircle`、`Stepper` コンポーネント。
 
-> **Note** `@zealakit/ui-engine`（`^1.0.0-beta.4`）と `@zealakit/progress` が peer dependencies として必要です。
+> **Note** `@zealakit/ui-engine`（`^1.0.0`）と `@zealakit/progress` が peer dependencies として必要です。
 
 ## Installation
 

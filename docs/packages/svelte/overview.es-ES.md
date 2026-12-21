@@ -6,7 +6,7 @@
 
 Componentes headless accesibles `ProgressBar`, `ProgressCircle` y `Stepper` creados con runes de Svelte 5.
 
-> **Note** Requiere `@zealakit/ui-engine` (`^1.0.0-beta.4`) y `@zealakit/progress` como peer dependencies.
+> **Note** Requiere `@zealakit/ui-engine` (`^1.0.0`) y `@zealakit/progress` como peer dependencies.
 
 ## Installation
 

@@ -107,6 +107,7 @@ export function initProgressCircle(
   const unsub = controller.store.subscribe(syncDom);
   const detach = attachProgressCircle({ root, indicator, controller });
 
+  let currentOptions = mergedOptions;
   let destroyed = false;
   return {
     root,
@@ -114,13 +115,14 @@ export function initProgressCircle(
     setValue: (next) => controller.setValue(next),
     reset: () => controller.reset(),
     update(nextOptions) {
-      controller.sync({
-        ...mergedOptions,
+      currentOptions = {
+        ...currentOptions,
         ...nextOptions,
         ...(labelId !== undefined
           ? { labelId: nextOptions.labelId ?? labelId }
           : {}),
-      });
+      };
+      controller.sync(currentOptions);
     },
     destroy() {
       if (destroyed) return;

@@ -6,7 +6,7 @@
 
 适用于 React 18+ 与 19+ 的无障碍、无样式 `ProgressBar`、`ProgressCircle` 与 `Stepper` 组件。
 
-> **Note** 需要将 `@zealakit/ui-engine`（`^1.0.0-beta.4`）与 `@zealakit/progress` 作为 peer dependencies 安装。
+> **Note** 需要将 `@zealakit/ui-engine`（`^1.0.0`）与 `@zealakit/progress` 作为 peer dependencies 安装。
 
 ## Installation
 
@@ -85,7 +85,7 @@ export function OnboardingStepper() {
 
 ## Next.js App Router
 
-本包**不**包含顶层 `"use client"` 指令。请在导入 `@zealakit/progress-react` 的组件文件顶部添加 `"use client"`。
+本包包含顶层 `"use client"` 指令，可直接导入 React Server Components 和 Next.js App Router 客户端边界中。
 
 ## Styling Hooks
 

@@ -29,8 +29,8 @@ export type AttachStepperHandle = {
 function isOwnedElement(
   root: HTMLElement,
   target: EventTarget | null,
-): target is HTMLElement {
-  if (!(target instanceof HTMLElement)) {
+): target is Element {
+  if (!(target instanceof Element)) {
     return false;
   }
   return target.closest(`[${ATTR_SLOT}="${PROGRESS_SLOTS.stepper}"]`) === root;
@@ -285,7 +285,11 @@ export function attachStepper(
 
   const onFocusOut = (event: FocusEvent): void => {
     const next = event.relatedTarget as Node | null;
-    if (!next || !root.contains(next)) {
+    const nextTrigger =
+      next instanceof Element && isOwnedElement(root, next)
+        ? next.closest(`[${ATTR_SLOT}="${PROGRESS_SLOTS.stepperTrigger}"]`)
+        : null;
+    if (!nextTrigger) {
       spacePressedIndex = -1;
       controller.dispatch({ type: "BLUR" });
     }
@@ -336,7 +340,9 @@ export function attachStepper(
       const prev = lastStep;
       lastStep = state.activeStep;
       lastComplete = isComplete;
-      emitAnnouncement(controller.getChangeDetails(prev));
+      if (opts.announce) {
+        emitAnnouncement(controller.getChangeDetails(prev));
+      }
     }
   });
 
